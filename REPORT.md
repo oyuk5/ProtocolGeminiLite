@@ -4,7 +4,7 @@ Author: YOUR NAME HERE
 Email: YOUR EMAIL ADDRESS HERE
 Student ID number: STUDENT ID NUMBER HERE
 
-## Gemini Lite Client Program
+## Gemini Lite gemini_lite.Client Program
 
 (Insert user documentation for your program here. Include command-line usage instructions.)
 
@@ -32,7 +32,7 @@ Student ID number: STUDENT ID NUMBER HERE
 
 (Include at least 3 of each kind of test case here, formatted as instructed in the project manual.)
 
-### Client test cases
+### gemini_lite.Client test cases
 
 ### Server test cases
 
