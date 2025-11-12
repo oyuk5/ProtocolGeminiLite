@@ -11,12 +11,12 @@ public class GeminiUriParser {
             throw new IOException("URL cannot be null");
         }
         if (url.startsWith(SCHEME)){
-            throw new IOException("URL scheme must be: " + SCHEME);
+            throw new ProtocolSyntaxException("URL scheme must be: " + SCHEME);
         }
 
         URI uri = new URI(url);
         if (uri.getHost()==null){
-            throw new IOException("URL must contain a hostname");
+            throw new ProtocolSyntaxException("URL must contain a hostname");
         }
         return uri;
     }
