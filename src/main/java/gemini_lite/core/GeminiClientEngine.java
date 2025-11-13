@@ -45,11 +45,12 @@ public class GeminiClientEngine {
 
                 if (status >= 10 && status <= 19) {
                     url = handleInputRequest(uri, status, meta, input);
-                    continue;
+                    continue;   
                 }
                 if ((status >= 20 && status <= 29)) {
                     handleSuccess(reply);
-                    return;
+                    System.exit(0);
+
                 }
                 if (status >= 30 && status <= 39) {
                     url = handleRedirect(meta, uri);

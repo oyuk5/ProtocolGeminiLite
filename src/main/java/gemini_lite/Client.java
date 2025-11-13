@@ -20,7 +20,6 @@ public class Client {
         GeminiClientEngine engine = new GeminiClientEngine();
 
         try {
-            System.exit(0);
             engine.getResource(initialUrl, optionalInput);
         } catch (URISyntaxException | IOException | GeminiProtocolException e) {
             System.exit(1);
