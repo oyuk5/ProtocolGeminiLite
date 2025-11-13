@@ -1,4 +1,4 @@
-package gemini_lite.core;
+package gemini_lite.exceptions;
 
 import java.io.IOException;
 

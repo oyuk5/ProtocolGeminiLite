@@ -6,16 +6,14 @@ import java.net.URI;
 import java.nio.charset.StandardCharsets;
 
 public class GeminiRequest {
-    private final String CRLF ="\r\n";
+    private static final String CRLF ="\r\n";
     private URI uri;
 
-    public GeminiRequest(URI uri){
-        this.uri =uri;
-    }
 
-    public void send(OutputStream out) throws IOException {
-        String requestLine = this.uri.toASCIIString() + CRLF;
-        out.write(requestLine.getBytes(StandardCharsets.UTF_8));
+
+    public static void send(URI uri, OutputStream out) throws IOException {
+        String request = uri.toASCIIString() + CRLF;
+        out.write(request.getBytes());
         out.flush();
     }
 }
