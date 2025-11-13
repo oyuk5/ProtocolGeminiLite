@@ -25,7 +25,7 @@ public class GeminiClientEngine {
         String url = initialUrl;
         int redirectCnt = 0;
         while (true) {
-            if (redirectCnt > REDIRECTLIMIT) {
+            if (redirectCnt >= REDIRECTLIMIT) {
                 throw new GeminiProtocolException("Exceeded redirect count limit", 5);
             }
             redirectCnt++;
