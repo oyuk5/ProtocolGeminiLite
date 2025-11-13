@@ -1,16 +1,17 @@
 package gemini_lite.core;
 
 import java.io.InputStream;
+import java.io.Reader;
 
 public class GeminiReply {
     private final int statusCode;
     private final String metaData;
-    private final InputStream body;
+    private final Reader bodyReader;
 
-    public GeminiReply(int statusCode, String metaData, InputStream body){
+    public GeminiReply(int statusCode, String metaData, Reader bodyReader){
         this.statusCode =statusCode;
         this.metaData = metaData;
-        this.body = body;
+        this.bodyReader = bodyReader;
     }
     public int getStatusCode(){
         return statusCode;
@@ -18,7 +19,8 @@ public class GeminiReply {
     public String getMetaData(){
         return metaData;
     }
-    public InputStream getBody(){
-        return body;
+    public Reader getBody(){
+        return bodyReader;
     }
+
 }

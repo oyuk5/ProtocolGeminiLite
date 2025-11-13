@@ -1,6 +1,6 @@
 package gemini_lite.core;
 
-import gemini_lite.exceptions.ProtocolSyntaxException;
+import gemini_lite.exceptions.GeminiProtocolSyntaxException;
 
 import java.io.IOException;
 import java.net.URI;
@@ -13,12 +13,12 @@ public class GeminiUriParser {
             throw new IOException("URL cannot be null");
         }
         if (!url.startsWith(SCHEME)){
-            throw new ProtocolSyntaxException("URL scheme must be: " + SCHEME);
+            throw new GeminiProtocolSyntaxException("URL scheme must be: " + SCHEME);
         }
 
         URI uri = new URI(url);
         if (uri.getHost()==null){
-            throw new ProtocolSyntaxException("URL must contain a hostname");
+            throw new GeminiProtocolSyntaxException("URL must contain a hostname");
         }
         return uri;
     }

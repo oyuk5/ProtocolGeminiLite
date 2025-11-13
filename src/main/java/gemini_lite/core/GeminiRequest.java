@@ -7,9 +7,6 @@ import java.nio.charset.StandardCharsets;
 
 public class GeminiRequest {
     private static final String CRLF ="\r\n";
-    private URI uri;
-
-
 
     public static void send(URI uri, OutputStream out) throws IOException {
         String request = uri.toASCIIString() + CRLF;

@@ -4,6 +4,9 @@ package gemini_lite;
 import java.io.IOException;
 import java.net.URISyntaxException;
 
+import gemini_lite.core.GeminiClientEngine;
+import gemini_lite.exceptions.GeminiProtocolException;
+
 public class Client {
 
     public static void main(String[] args) {
@@ -14,8 +17,13 @@ public class Client {
         checkArgsStructure(args);
         String initialUrl = args[0];
         String optionalInput = args.length > 1 ? args[1] : null;
+        GeminiClientEngine engine = new GeminiClientEngine();
 
-
+        try {
+            engine.getResource(initialUrl, optionalInput);
+        } catch (URISyntaxException | IOException | GeminiProtocolException e) {
+            e.printStackTrace();
+        }
     }
 
 
