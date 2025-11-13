@@ -6,11 +6,13 @@ import java.io.IOException;
 import java.net.URI;
 import java.net.URISyntaxException;
 
-public class GeminiUriParser {
+import gemini_lite.exceptions.GeminiProtocolException;
+
+public class GeminiRequestParser {
     private static final String SCHEME = "gemini-lite://";
-    public static URI parse(String url) throws URISyntaxException, IOException {
+    public static URI parse(String url) throws GeminiProtocolSyntaxException, URISyntaxException {
         if (url.isEmpty()){
-            throw new IOException("URL cannot be null");
+            throw new GeminiProtocolSyntaxException("URL cannot be null");
         }
         if (!url.startsWith(SCHEME)){
             throw new GeminiProtocolSyntaxException("URL scheme must be: " + SCHEME);

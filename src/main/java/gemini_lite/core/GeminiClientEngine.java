@@ -16,6 +16,8 @@ import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.util.Scanner;
 
+import gemini_lite.exceptions.GeminiProtocolSyntaxException;
+
 public class GeminiClientEngine {
     private final int REDIRECTLIMIT = 5;
     private final int PORTBYDEFAULT = 1958;
@@ -30,7 +32,7 @@ public class GeminiClientEngine {
             }
             redirectCnt++;
 
-            URI uri = GeminiUriParser.parse(url);
+            URI uri = GeminiRequestParser.parse(url);
             String host = uri.getHost();
             int port = uri.getPort() > -1 ? uri.getPort() : PORTBYDEFAULT;
             try (final var socket = new Socket(host, port)) {
@@ -50,7 +52,7 @@ public class GeminiClientEngine {
                     System.exit(1);
                 }
                 if (status >= 30 && status <= 39) {
-                    url = handleRedirect(meta);
+                    url = handleRedirect(meta, uri);
                     continue;
                 }
                 if (status >= 40 && status <= 59) {
@@ -113,7 +115,16 @@ public class GeminiClientEngine {
         }
     }
 
-    private String handleRedirect(String newUrl) throws GeminiProtocolException {
-        return newUrl;
+    private String handleRedirect(String newUrl, URI oldUrl) throws GeminiProtocolSyntaxException, URISyntaxException, GeminiProtocolException {
+       if (newUrl == null ) {
+            throw new GeminiProtocolException("Redirect without Location", 53);
+        }
+        
+            String target = oldUrl.resolve(newUrl).toASCIIString();
+            GeminiRequestParser.parse(target);
+            return target;
     }
+    
 }
+    
+
