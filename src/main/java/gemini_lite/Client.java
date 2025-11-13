@@ -24,6 +24,7 @@ public class Client {
         } catch (URISyntaxException | IOException | GeminiProtocolException e) {
             System.exit(1);
         }
+        System.exit(0);
     }
 
 
