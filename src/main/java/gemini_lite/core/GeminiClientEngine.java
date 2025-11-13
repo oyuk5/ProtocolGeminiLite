@@ -49,6 +49,7 @@ public class GeminiClientEngine {
                 }
                 if (status >= 20 && status <= 29) {
                     handleSuccess(reply);
+                    return;
                 }
                 if (status >= 30 && status <= 39) {
                     url = handleRedirect(meta, uri);
