@@ -47,7 +47,7 @@ public class GeminiClientEngine {
                     url = handleInputRequest(uri, status, meta, input);
                     continue;
                 }
-                if ((status >= 20 && status <= 29)|| status==2) {
+                if ((status >= 20 && status <= 29)) {
                     handleSuccess(reply);
                     return;
                 }
