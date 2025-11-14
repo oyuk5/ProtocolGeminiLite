@@ -52,6 +52,7 @@ public class GeminiClientEngine {
                     socket.close();
                     inputStream.close();
                     outputStream.close();
+                    return;
                 }
                 if (status ==3 ) {
                     url = handleRedirect(meta, uri);

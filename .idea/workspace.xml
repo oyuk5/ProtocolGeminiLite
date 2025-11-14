@@ -4,7 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="6b1c63ee-239c-43f6-b469-aed8fc6dee5b" name="Changes" comment="GeminiReply and UriParser for future Client engine, Client entryPoint" />
+    <list default="true" id="6b1c63ee-239c-43f6-b469-aed8fc6dee5b" name="Changes" comment="GeminiReply and UriParser for future Client engine, Client entryPoint">
+      <change beforePath="$PROJECT_DIR$/src/main/java/gemini_lite/Client.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/gemini_lite/Client.java" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
