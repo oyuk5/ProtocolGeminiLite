@@ -41,24 +41,22 @@ public class GeminiClientEngine {
                 GeminiRequest.send(uri, outputStream);
                 GeminiReply reply = GeminiReplyParser.parse(inputStream);
                 int status = reply.getStatusCode();
+                int statusGroup = status / 10;
                 String meta = reply.getMetaData();
 
-                if (status ==10) {
+                if (statusGroup == 1) {
                     url = handleInputRequest(uri, status, meta, input);
-                    continue;   
+                    continue;
                 }
-                if ((status ==2)) {
+                if ((statusGroup == 2)) {
                     handleSuccess(reply);
-                    socket.close();
-                    inputStream.close();
-                    outputStream.close();
                     return;
                 }
-                if (status ==3 ) {
+                if (statusGroup == 3) {
                     url = handleRedirect(meta, uri);
                     continue;
                 }
-                if (status ==4 || status ==5) {
+                if (statusGroup == 4 || statusGroup == 5) {
                     throw new GeminiProtocolException("Server Failure: " + meta, status);
                 }
 
@@ -104,30 +102,23 @@ public class GeminiClientEngine {
     }
 
     private void handleSuccess(GeminiReply reply) throws IOException {
-
-        System.out.println(reply.getStatusCode() + " " + reply.getMetaData());
-
         Reader bodyReader = reply.getBody();
-
         if (bodyReader != null) {
-            try (PrintWriter writer = new PrintWriter(System.out)) {
-                bodyReader.transferTo(writer);
-                writer.flush();
-            }
+            PrintWriter writer = new PrintWriter(System.out);
+            bodyReader.transferTo(writer);
+            writer.flush();
+            System.out.flush();
         }
-         System.out.flush();
     }
 
-    private String handleRedirect(String newUrl, URI oldUrl) throws GeminiProtocolSyntaxException, URISyntaxException, GeminiProtocolException {
-       if (newUrl == null ) {
+    private String handleRedirect(String newUrl, URI oldUrl)
+            throws GeminiProtocolSyntaxException, URISyntaxException, GeminiProtocolException {
+        if (newUrl == null) {
             throw new GeminiProtocolException("Redirect without Location", 53);
         }
-        
-            String target = oldUrl.resolve(newUrl).toASCIIString();
-            GeminiRequestParser.parse(target);
-            return target;
-    }
-    
-}
-    
 
+        String target = oldUrl.resolve(newUrl).toASCIIString();
+        return target;
+    }
+
+}
