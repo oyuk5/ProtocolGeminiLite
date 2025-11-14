@@ -52,6 +52,7 @@ public class GeminiClientEngine {
                     socket.close();
                     inputStream.close();
                     outputStream.close();
+                    System.exit(6);
                 }
                 if (status >= 30 && status <= 39) {
                     url = handleRedirect(meta, uri);
@@ -60,6 +61,7 @@ public class GeminiClientEngine {
                 if (status >= 40 && status <= 59) {
                     throw new GeminiProtocolException("Server Failure: " + meta, status);
                 }
+                System.exit(8);
 
             }
         }
