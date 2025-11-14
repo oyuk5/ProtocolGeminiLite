@@ -11,6 +11,7 @@ import gemini_lite.exceptions.GeminiProtocolSyntaxException;
 
 public class GeminiReplyParser {
     public static GeminiReply parse(InputStream inputStream) throws IOException, GeminiProtocolSyntaxException, GeminiProtocolException{
+        checkHeadStringTerminators(inputStream);
         BufferedReader reader = new BufferedReader(new InputStreamReader(inputStream));
         String head = reader.readLine();
 
@@ -25,7 +26,6 @@ public class GeminiReplyParser {
         if (head.charAt(2) != ' '){
             throw new GeminiProtocolSyntaxException("Third symbol in server reply is not a space");
         }
-        //checkHeadStringTerminators(head);
             String statusString = head.substring(0, 2);
             int status = Integer.parseInt(statusString);
             String meta = head.substring(3);
@@ -38,16 +38,19 @@ public class GeminiReplyParser {
             return new GeminiReply(status, meta, hasBody ? reader : null);
     }
 
-    private static void checkHeadStringTerminators(String head) throws GeminiProtocolSyntaxException{
-        int cnt = 0;
+    private static void checkHeadStringTerminators(InputStream inputStream) throws GeminiProtocolSyntaxException, IOException{
+        int bit;
+        int cnt =0;
         while (true) { 
-            char symbol = head.charAt(cnt++);
+             bit = inputStream.read();
+             cnt++;
             if (cnt>1024){
                 throw new GeminiProtocolSyntaxException("Header is too long, can be maliscious");
             }
-            if (symbol == '\r'){
-                char nextSymbol = head.charAt(cnt++);
-                if (nextSymbol == '\n') {
+            if (bit == '\r'){
+                bit = inputStream.read();
+                cnt++;
+                if (bit == '\n') {
                     return;
                 } else {
                     throw new GeminiProtocolSyntaxException("CN Does not follow CR");
