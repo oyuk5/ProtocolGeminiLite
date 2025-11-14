@@ -12,22 +12,23 @@ import gemini_lite.exceptions.GeminiProtocolSyntaxException;
 public class GeminiReplyParser {
     public static GeminiReply parse(InputStream inputStream) throws IOException, GeminiProtocolSyntaxException, GeminiProtocolException{
         BufferedReader reader = new BufferedReader(new InputStreamReader(inputStream));
-        String headString = reader.readLine();
-        if (headString==null){
+        String head = reader.readLine();
+
+        if (head==null){
             throw new GeminiProtocolException("Server closed connection", 59);
         }
 
-        if (headString.length()<3){
+        if (head.length()<3){
             throw new GeminiProtocolSyntaxException("Length of the server reply message is too short");
         }
 
-        if (headString.charAt(2) != ' '){
+        if (head.charAt(2) != ' '){
             throw new GeminiProtocolSyntaxException("Third symbol in server reply is not a space");
         }
-        
-            String statusString = headString.substring(0, 2);
+        checkHeadStringTerminators(head);
+            String statusString = head.substring(0, 2);
             int status = Integer.parseInt(statusString);
-            String meta = headString.substring(3);
+            String meta = head.substring(3);
             
             if (status < 10 || status >= 60) {
                  throw new GeminiProtocolSyntaxException("Status code is not in range from 10 to 59");
@@ -36,4 +37,27 @@ public class GeminiReplyParser {
 
             return new GeminiReply(status, meta, hasBody ? reader : null);
     }
+
+    private static void checkHeadStringTerminators(String head) throws GeminiProtocolSyntaxException{
+        int cnt = 0;
+        while (true) { 
+            char symbol = head.charAt(cnt++);
+            if (cnt>1024){
+                throw new GeminiProtocolSyntaxException("Header is too long, can be maliscious");
+            }
+            if (symbol == '\r'){
+                char nextSymbol = head.charAt(cnt++);
+                if (nextSymbol == '\n') {
+                    return;
+                } else {
+                    throw new GeminiProtocolSyntaxException("CN Does not follow CR");
+                }
+            }
+            
+        }
+
+
+    }
+
+    
 }
