@@ -25,7 +25,7 @@ public class GeminiReplyParser {
         if (head.charAt(2) != ' '){
             throw new GeminiProtocolSyntaxException("Third symbol in server reply is not a space");
         }
-        checkHeadStringTerminators(head);
+        //checkHeadStringTerminators(head);
             String statusString = head.substring(0, 2);
             int status = Integer.parseInt(statusString);
             String meta = head.substring(3);
