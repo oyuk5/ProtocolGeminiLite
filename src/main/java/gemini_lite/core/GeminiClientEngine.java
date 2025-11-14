@@ -104,7 +104,6 @@ public class GeminiClientEngine {
     private void handleSuccess(GeminiReply reply) throws IOException {
 
         System.out.println(reply.getStatusCode() + " " + reply.getMetaData());
-        System.out.flush();
 
         Reader bodyReader = reply.getBody();
 
@@ -114,6 +113,7 @@ public class GeminiClientEngine {
                 writer.flush();
             }
         }
+         System.out.flush();
     }
 
     private String handleRedirect(String newUrl, URI oldUrl) throws GeminiProtocolSyntaxException, URISyntaxException, GeminiProtocolException {

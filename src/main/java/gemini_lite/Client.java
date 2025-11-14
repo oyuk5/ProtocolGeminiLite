@@ -21,6 +21,7 @@ public class Client {
 
         try {
             engine.getResource(initialUrl, optionalInput);
+            System.out.flush();
         } catch (URISyntaxException | IOException | GeminiProtocolException e) {
             System.exit(1);
         }
