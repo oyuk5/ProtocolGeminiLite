@@ -43,25 +43,23 @@ public class GeminiClientEngine {
                 int status = reply.getStatusCode();
                 String meta = reply.getMetaData();
 
-                if (status >= 10 && status <= 19) {
+                if (status ==10) {
                     url = handleInputRequest(uri, status, meta, input);
                     continue;   
                 }
-                if ((status >= 20 && status <= 29)) {
+                if ((status ==2)) {
                     handleSuccess(reply);
                     socket.close();
                     inputStream.close();
                     outputStream.close();
-                    System.exit(6);
                 }
-                if (status >= 30 && status <= 39) {
+                if (status ==3 ) {
                     url = handleRedirect(meta, uri);
                     continue;
                 }
-                if (status >= 40 && status <= 59) {
+                if (status ==4 || status ==5) {
                     throw new GeminiProtocolException("Server Failure: " + meta, status);
                 }
-                System.exit(8);
 
             }
         }
