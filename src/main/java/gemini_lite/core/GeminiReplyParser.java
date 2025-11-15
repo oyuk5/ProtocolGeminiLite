@@ -42,7 +42,6 @@ public class GeminiReplyParser {
     private static String readAndCheckHead(InputStream inputStream) throws GeminiProtocolSyntaxException, IOException {
         ByteArrayOutputStream b = new ByteArrayOutputStream();
         int bit;
-        int cnt = 0;
         while (true) {
             bit = inputStream.read();
 
@@ -57,11 +56,10 @@ public class GeminiReplyParser {
                     throw new GeminiProtocolSyntaxException("CL Does not follow CR", 1);
                 }
             }
-            cnt++;
-            if (cnt > 100) {
+            b.write(bit);
+            if (b.size()>1024) {
                 throw new GeminiProtocolSyntaxException("Header is too long, can be maliscious", 50);
             }
-            b.write(bit);
         }
 
     }
