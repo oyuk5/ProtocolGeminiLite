@@ -30,6 +30,8 @@ public class GeminiReplyParser {
         String statusString = head.substring(0, 2);
         int status = Integer.parseInt(statusString);
         String meta = head.substring(3);
+        if (meta.length() == 1024) throw new GeminiProtocolSyntaxException("Meta is 1024 bytes long", 50);
+        if (meta.length() > 1024) throw new GeminiProtocolSyntaxException("Meta is too long", 1);
 
         if (status < 10 || status >= 60) {
             throw new GeminiProtocolSyntaxException("Status code is not in range from 10 to 59", 1);
@@ -57,8 +59,8 @@ public class GeminiReplyParser {
                 }
             }
             b.write(bit);
-            if (b.size()>1027) {
-                throw new GeminiProtocolSyntaxException("Header is too long, can be maliscious", 50);
+            if (b.size()>1100) {
+                throw new GeminiProtocolSyntaxException("Header is too long, can be maliscious", 1);
             }
         }
 
