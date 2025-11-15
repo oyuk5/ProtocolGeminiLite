@@ -20,18 +20,18 @@ public class GeminiReplyParser {
         }
 
         if (head.length()<3){
-            throw new GeminiProtocolSyntaxException("Length of the server reply message is too short");
+            throw new GeminiProtocolSyntaxException("Length of the server reply message is too short",1);
         }
 
         if (head.charAt(2) != ' '){
-            throw new GeminiProtocolSyntaxException("Third symbol in server reply is not a space");
+            throw new GeminiProtocolSyntaxException("Third symbol in server reply is not a space",1);
         }
             String statusString = head.substring(0, 2);
             int status = Integer.parseInt(statusString);
             String meta = head.substring(3);
             
             if (status < 10 || status >= 60) {
-                 throw new GeminiProtocolSyntaxException("Status code is not in range from 10 to 59");
+                 throw new GeminiProtocolSyntaxException("Status code is not in range from 10 to 59",1);
             }
             boolean hasBody = (status >= 20 && status <= 29);
             InputStreamReader bodyReader = hasBody ? new InputStreamReader(inputStream, StandardCharsets.UTF_8) : null;
@@ -45,9 +45,12 @@ public class GeminiReplyParser {
         while (true) { 
              bit = inputStream.read();
              cnt++;
+
             if (cnt>1024){
-                System.exit(50);
-                throw new GeminiProtocolSyntaxException("Header is too long, can be maliscious");
+                throw new GeminiProtocolSyntaxException("Header is too long, can be maliscious", 1);
+            }
+            if (bit ==-1){
+
             }
             if (bit == '\r'){
                 bit = inputStream.read();
@@ -55,7 +58,7 @@ public class GeminiReplyParser {
                 if (bit == '\n') {
                     return new String(b.toByteArray(), StandardCharsets.UTF_8);
                 } else {
-                    throw new GeminiProtocolSyntaxException("CN Does not follow CR");
+                    throw new GeminiProtocolSyntaxException("CL Does not follow CR", 1);
                 }
             }
             b.write(bit);

@@ -23,7 +23,10 @@ public class Client {
             engine.getResource(initialUrl, optionalInput);
             System.out.flush();
             System.exit(0);
-        } catch (URISyntaxException | IOException | GeminiProtocolException e) {
+        } catch (GeminiProtocolException e) {
+            System.exit(e.getExitCode());
+        }
+        catch(URISyntaxException | IOException e){
             System.exit(1);
         }
     }
