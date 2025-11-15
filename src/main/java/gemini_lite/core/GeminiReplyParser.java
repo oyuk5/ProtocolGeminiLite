@@ -13,9 +13,6 @@ import gemini_lite.exceptions.GeminiProtocolSyntaxException;
 
 public class GeminiReplyParser {
     public static GeminiReply parse(InputStream inputStream) throws IOException, GeminiProtocolSyntaxException, GeminiProtocolException{
-        //checkHeadStringTerminators(inputStream);
-        //BufferedReader reader = new BufferedReader(new InputStreamReader(inputStream));
-        //String head = reader.readLine();
         String head = readAndCheckHead(inputStream);
 
         if (head==null){
@@ -37,8 +34,8 @@ public class GeminiReplyParser {
                  throw new GeminiProtocolSyntaxException("Status code is not in range from 10 to 59");
             }
             boolean hasBody = (status >= 20 && status <= 29);
-
-            return new GeminiReply(status, meta, hasBody ? reader : null);
+            InputStreamReader bodyReader = hasBody ? new InputStreamReader(inputStream, StandardCharsets.UTF_8) : null;
+            return new GeminiReply(status, meta, bodyReader);
     }
 
     private static String readAndCheckHead(InputStream inputStream) throws GeminiProtocolSyntaxException, IOException{
