@@ -11,7 +11,7 @@ import gemini_lite.exceptions.GeminiProtocolSyntaxException;
 
 public class GeminiReplyParser {
     public static GeminiReply parse(InputStream inputStream) throws IOException, GeminiProtocolSyntaxException, GeminiProtocolException{
-        checkHeadStringTerminators(inputStream);
+        //checkHeadStringTerminators(inputStream);
         BufferedReader reader = new BufferedReader(new InputStreamReader(inputStream));
         String head = reader.readLine();
 
