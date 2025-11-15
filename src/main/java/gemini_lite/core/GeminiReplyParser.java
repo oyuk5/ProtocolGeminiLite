@@ -46,6 +46,7 @@ public class GeminiReplyParser {
              bit = inputStream.read();
              cnt++;
             if (cnt>1024){
+                System.exit(50);
                 throw new GeminiProtocolSyntaxException("Header is too long, can be maliscious");
             }
             if (bit == '\r'){
