@@ -28,7 +28,7 @@ public class GeminiClientEngine {
         int redirectCnt = 0;
         while (true) {
             if (redirectCnt >= REDIRECTLIMIT) {
-                throw new GeminiProtocolException("Exceeded redirect count limit", 5);
+                throw new GeminiProtocolException("Exceeded redirect count limit", 1);
             }
             redirectCnt++;
 
