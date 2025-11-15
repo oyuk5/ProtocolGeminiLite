@@ -6,6 +6,7 @@ import java.net.URISyntaxException;
 
 import gemini_lite.core.GeminiClientEngine;
 import gemini_lite.exceptions.GeminiProtocolException;
+import gemini_lite.exceptions.GeminiProtocolSyntaxException;
 
 public class Client {
 
@@ -26,7 +27,10 @@ public class Client {
         } catch (GeminiProtocolException e) {
             System.exit(e.getExitCode());
         }
-        catch(URISyntaxException | IOException e){
+        catch(GeminiProtocolSyntaxException e){
+            System.exit(e.getExitCode());
+        }
+        catch(IOException | URISyntaxException e){
             System.exit(1);
         }
     }
