@@ -4,6 +4,8 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.io.BufferedReader;
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 
 import gemini_lite.exceptions.GeminiProtocolException;
@@ -12,8 +14,9 @@ import gemini_lite.exceptions.GeminiProtocolSyntaxException;
 public class GeminiReplyParser {
     public static GeminiReply parse(InputStream inputStream) throws IOException, GeminiProtocolSyntaxException, GeminiProtocolException{
         //checkHeadStringTerminators(inputStream);
-        BufferedReader reader = new BufferedReader(new InputStreamReader(inputStream));
-        String head = reader.readLine();
+        //BufferedReader reader = new BufferedReader(new InputStreamReader(inputStream));
+        //String head = reader.readLine();
+        String head = readAndCheckHead(inputStream);
 
         if (head==null){
             throw new GeminiProtocolException("Server closed connection", 59);
@@ -38,7 +41,8 @@ public class GeminiReplyParser {
             return new GeminiReply(status, meta, hasBody ? reader : null);
     }
 
-    private static void checkHeadStringTerminators(InputStream inputStream) throws GeminiProtocolSyntaxException, IOException{
+    private static String readAndCheckHead(InputStream inputStream) throws GeminiProtocolSyntaxException, IOException{
+        ByteArrayOutputStream b = new ByteArrayOutputStream();
         int bit;
         int cnt =0;
         while (true) { 
@@ -51,12 +55,12 @@ public class GeminiReplyParser {
                 bit = inputStream.read();
                 cnt++;
                 if (bit == '\n') {
-                    return;
+                    return new String(b.toByteArray(), StandardCharsets.UTF_8);
                 } else {
                     throw new GeminiProtocolSyntaxException("CN Does not follow CR");
                 }
             }
-            
+            b.write(bit);
         }
 
 
