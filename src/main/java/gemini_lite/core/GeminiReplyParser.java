@@ -58,7 +58,7 @@ public class GeminiReplyParser {
                 }
             }
             cnt++;
-            if (cnt > 1000) {
+            if (cnt > 100) {
                 throw new GeminiProtocolSyntaxException("Header is too long, can be maliscious", 50);
             }
             b.write(bit);
