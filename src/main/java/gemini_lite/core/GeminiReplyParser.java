@@ -46,9 +46,6 @@ public class GeminiReplyParser {
         while (true) {
             bit = inputStream.read();
 
-            if (cnt > 1024) {
-                throw new GeminiProtocolSyntaxException("Header is too long, can be maliscious", 50);
-            }
             if (bit == -1) {
                 throw new GeminiProtocolSyntaxException("Header ended before CRLF", 1);
             }
@@ -61,7 +58,7 @@ public class GeminiReplyParser {
                 }
             }
             cnt++;
-            if (cnt > 1024) {
+            if (cnt > 1000) {
                 throw new GeminiProtocolSyntaxException("Header is too long, can be maliscious", 50);
             }
             b.write(bit);
