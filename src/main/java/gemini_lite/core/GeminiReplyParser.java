@@ -49,6 +49,9 @@ public class GeminiReplyParser {
         if (status < 10 || status >= 60) {
             throw new GeminiProtocolSyntaxException("Status code is not in range from 10 to 59", 1);
         }
+        if (status >= 20 && status <= 29 && meta.trim().isEmpty()) {
+            throw new GeminiProtocolSyntaxException("Empty mimetype on success response", 1);
+        }
         boolean hasBody = (status >= 20 && status <= 29);
         InputStreamReader bodyReader = hasBody ? new InputStreamReader(inputStream, StandardCharsets.UTF_8) : null;
         return new GeminiReply(status, meta, bodyReader);
