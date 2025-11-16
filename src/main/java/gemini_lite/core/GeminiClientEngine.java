@@ -21,11 +21,14 @@ import gemini_lite.exceptions.GeminiProtocolSyntaxException;
 public class GeminiClientEngine {
     private final int REDIRECTLIMIT = 5;
     private final int PORTBYDEFAULT = 1958;
+    private final int SLOWDOWNLIMIT = 20;
 
     public void getResource(String initialUrl, String input)
             throws GeminiProtocolException, URISyntaxException, IOException {
         String url = initialUrl;
         int redirectCnt = 0;
+        int slowDownCnt = 0;
+        long delay = 1000;
         while (true) {
             if (redirectCnt >= REDIRECTLIMIT) {
                 throw new GeminiProtocolException("Exceeded redirect count limit", 1);
@@ -57,6 +60,21 @@ public class GeminiClientEngine {
                     continue;
                 }
                 if (statusGroup == 4 || statusGroup == 5) {
+                    //slow down
+                    if (status == 44) {
+
+                        if (++slowDownCnt>SLOWDOWNLIMIT){
+                            throw new GeminiProtocolException("Maximum limit of slow down tries reached", status);
+                        }
+                        try {
+                            Thread.sleep(delay);
+                        } catch (InterruptedException e) {
+                            Thread.currentThread().interrupt();
+                            throw new IOException("Thread was interrupted during sleep", e);
+                        }
+                        delay = delay * 2;
+                        continue;
+                    }
                     throw new GeminiProtocolException("Server Failure: " + meta, status);
                 }
 
