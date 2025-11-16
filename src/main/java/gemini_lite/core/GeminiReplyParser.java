@@ -41,6 +41,11 @@ public class GeminiReplyParser {
         }
 
         meta = head.substring(3);
+        for (char c : meta.toCharArray()) {
+            if ((c >= '\u0000' && c <= '\u001F') || (c >= '\u007F' && c <= '\u009F')) {
+                throw new GeminiProtocolSyntaxException("Control charachters not permitted in prompt", 1);
+            }
+        }
         if (meta.length() == 1024)
             throw new GeminiProtocolSyntaxException("Meta is 1024 bytes long", 50);
         if (meta.length() > 1024)
