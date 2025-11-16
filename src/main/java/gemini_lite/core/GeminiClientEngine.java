@@ -84,7 +84,7 @@ public class GeminiClientEngine {
             }
         }
 
-        String encodedInput = URLEncoder.encode(input, StandardCharsets.UTF_8);
+        String encodedInput = URLEncoder.encode(input, StandardCharsets.UTF_8).replace("+", "%20");
         try {
             String newQuery = encodedInput;
             return new URI(
