@@ -45,7 +45,7 @@ public class GeminiClientEngine {
                 String meta = reply.getMetaData();
 
                 if (statusGroup == 1) {
-                    url = handleInputRequest(uri, status, meta, input);
+                    url = handleInputRequest(uri, input);
                     continue;
                 }
                 if ((statusGroup == 2)) {
@@ -64,41 +64,23 @@ public class GeminiClientEngine {
         }
     }
 
-    private String handleInputRequest(URI originalUri, int statusCode, String prompt, String inputArg)
+    private String handleInputRequest(URI originalUri, String inputArg)
             throws IOException {
         String input = inputArg;
 
         if (input == null) {
-            Console console = System.console();
-            if (console != null) {
-                if (statusCode == 11) {
-                    input = new String(console.readPassword("%s (hidden): : ", prompt));
-                } else {
-                    input = console.readLine("%s: ", prompt);
-                }
-            } else {
-                System.out.print(prompt + ": ");
-                try (Scanner scanner = new Scanner(System.in)) {
-                    input = scanner.nextLine();
-                }
+            try (var scanner = new java.util.Scanner(System.in)) {
+                input = scanner.nextLine();
             }
         }
-
         String encodedInput = URLEncoder.encode(input, StandardCharsets.UTF_8).replace("+", "%20");
-        try {
-            String newQuery = encodedInput;
-            return new URI(
-                    originalUri.getScheme(),
-                    originalUri.getUserInfo(),
-                    originalUri.getHost(),
-                    originalUri.getPort(),
-                    originalUri.getRawPath(),
-                    newQuery,
-                    null).toASCIIString();
+        StringBuilder sb = new StringBuilder();
+        sb.append(originalUri.getScheme()).append("://");
+        sb.append(originalUri.getAuthority());
+        sb.append(originalUri.getRawPath() == null ? "" : originalUri.getRawPath());
+        sb.append("?").append(encodedInput);
 
-        } catch (URISyntaxException e) {
-            throw new IOException("Failed to append input to URL due to syntax error: " + e.getMessage());
-        }
+        return sb.toString();
     }
 
     private void handleSuccess(GeminiReply reply) throws IOException {
