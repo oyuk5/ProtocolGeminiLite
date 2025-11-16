@@ -19,6 +19,18 @@ public class GeminiReplyParser {
         if (head == null) {
             throw new GeminiProtocolException("Server closed connection", 59);
         }
+        int status;
+        String meta;
+        try {
+            status = Integer.parseInt(head.substring(0, 2));
+            meta = head.length() > 3 ? head.substring(3) : "";
+            if (status >= 50 && status <= 59 && meta.trim().isEmpty()) {
+                throw new GeminiProtocolException("CRLF immediately after 5x status code", status);
+            }
+
+        } catch (NumberFormatException e) {
+            throw new GeminiProtocolSyntaxException("Problem with status code", 1);
+        }
 
         if (head.length() < 3) {
             throw new GeminiProtocolSyntaxException("Length of the server reply message is too short", 1);
@@ -27,11 +39,12 @@ public class GeminiReplyParser {
         if (head.charAt(2) != ' ') {
             throw new GeminiProtocolSyntaxException("Third symbol in server reply is not a space", 1);
         }
-        String statusString = head.substring(0, 2);
-        int status = Integer.parseInt(statusString);
-        String meta = head.substring(3);
-        if (meta.length() == 1024) throw new GeminiProtocolSyntaxException("Meta is 1024 bytes long", 50);
-        if (meta.length() > 1024) throw new GeminiProtocolSyntaxException("Meta is too long", 1);
+
+        meta = head.substring(3);
+        if (meta.length() == 1024)
+            throw new GeminiProtocolSyntaxException("Meta is 1024 bytes long", 50);
+        if (meta.length() > 1024)
+            throw new GeminiProtocolSyntaxException("Meta is too long", 1);
 
         if (status < 10 || status >= 60) {
             throw new GeminiProtocolSyntaxException("Status code is not in range from 10 to 59", 1);
@@ -59,7 +72,7 @@ public class GeminiReplyParser {
                 }
             }
             b.write(bit);
-            if (b.size()>1100) {
+            if (b.size() > 1100) {
                 throw new GeminiProtocolSyntaxException("Header is too long, can be maliscious", 1);
             }
         }
