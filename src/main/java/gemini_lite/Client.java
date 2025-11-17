@@ -3,7 +3,6 @@ package gemini_lite;
 
 import java.io.IOException;
 import java.net.URISyntaxException;
-
 import gemini_lite.core.GeminiClientEngine;
 import gemini_lite.exceptions.GeminiProtocolException;
 import gemini_lite.exceptions.GeminiProtocolSyntaxException;

@@ -1,6 +1,5 @@
 package gemini_lite.core;
 
-import java.io.InputStream;
 import java.io.Reader;
 
 public class GeminiReply {

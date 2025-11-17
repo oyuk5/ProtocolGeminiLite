@@ -1,12 +1,9 @@
 package gemini_lite.core;
 
 import gemini_lite.exceptions.GeminiProtocolSyntaxException;
-
-import java.io.IOException;
 import java.net.URI;
 import java.net.URISyntaxException;
 
-import gemini_lite.exceptions.GeminiProtocolException;
 
 public class GeminiRequestParser {
     private static final String SCHEME = "gemini-lite://";

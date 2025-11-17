@@ -1,12 +1,7 @@
 package gemini_lite.core;
 
 import gemini_lite.exceptions.GeminiProtocolException;
-
-import java.io.BufferedReader;
-import java.io.Console;
 import java.io.IOException;
-import java.io.InputStream;
-import java.io.InputStreamReader;
 import java.io.PrintWriter;
 import java.io.Reader;
 import java.net.Socket;
@@ -14,7 +9,6 @@ import java.net.URI;
 import java.net.URISyntaxException;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
-import java.util.Scanner;
 
 import gemini_lite.exceptions.GeminiProtocolSyntaxException;
 
