@@ -46,8 +46,6 @@ public class GeminiReplyParser {
                 throw new GeminiProtocolSyntaxException("Control charachters not permitted in prompt", 1);
             }
         }
-        if (meta.length() == 1024)
-            throw new GeminiProtocolSyntaxException("Meta is 1024 bytes long", 50);
         if (meta.length() > 1024)
             throw new GeminiProtocolSyntaxException("Meta is too long", 1);
 
