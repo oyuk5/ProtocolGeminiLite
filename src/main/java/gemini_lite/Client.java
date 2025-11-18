@@ -10,12 +10,12 @@ import gemini_lite.exceptions.GeminiProtocolSyntaxException;
 public class Client {
 
     public static void main(String[] args) {
-        checkArgsStructure(args);
-        String initialUrl = args[0];
-        String optionalInput = args.length > 1 ? args[1] : null;
-        GeminiClientEngine engine = new GeminiClientEngine();
 
         try {
+            checkArgsStructure(args);
+            String initialUrl = args[0];
+            String optionalInput = args.length > 1 ? args[1] : null;
+            GeminiClientEngine engine = new GeminiClientEngine();
             engine.getResource(initialUrl, optionalInput);
             System.out.flush();
             System.exit(0);
@@ -28,11 +28,11 @@ public class Client {
         }
     }
 
-    private static void checkArgsStructure(String[] args) {
+    private static void checkArgsStructure(String[] args) throws GeminiProtocolException {
         if (args.length == 0 || args.length > 2) {
-            System.err.println(
-                    "Use the right structure for gemini_light protocol: java -cp target/bcs2110-2025.jar gemini_lite.Client <URL> [<input>]");
-            System.exit(1);
+            throw new GeminiProtocolException(
+                    "Use the right structure for gemini_light protocol: java -cp target/bcs2110-2025.jar gemini_lite.Client <URL> [<input>]",
+                    1);
         }
     }
 }

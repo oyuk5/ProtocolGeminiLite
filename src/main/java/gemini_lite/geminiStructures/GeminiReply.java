@@ -1,4 +1,4 @@
-package gemini_lite.clientCore;
+package gemini_lite.geminiStructures;
 
 import java.io.Reader;
 
@@ -7,18 +7,21 @@ public class GeminiReply {
     private final String metaData;
     private final Reader bodyReader;
 
-    public GeminiReply(int statusCode, String metaData, Reader bodyReader){
-        this.statusCode =statusCode;
+    public GeminiReply(int statusCode, String metaData, Reader bodyReader) {
+        this.statusCode = statusCode;
         this.metaData = metaData;
         this.bodyReader = bodyReader;
     }
-    public int getStatusCode(){
+
+    public int getStatusCode() {
         return statusCode;
     }
-    public String getMetaData(){
+
+    public String getMetaData() {
         return metaData;
     }
-    public Reader getBody(){
+
+    public Reader getBody() {
         return bodyReader;
     }
 

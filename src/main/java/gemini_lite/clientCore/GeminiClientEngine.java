@@ -1,6 +1,7 @@
 package gemini_lite.clientCore;
 
 import gemini_lite.exceptions.GeminiProtocolException;
+
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.io.Reader;
@@ -11,10 +12,14 @@ import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 
 import gemini_lite.exceptions.GeminiProtocolSyntaxException;
+import gemini_lite.geminiStructures.GeminiProtocol;
+import gemini_lite.geminiStructures.GeminiReply;
+import gemini_lite.geminiStructures.GeminiReplyParser;
+import gemini_lite.geminiStructures.GeminiRequest;
+import gemini_lite.geminiStructures.GeminiRequestParser;
 
 public class GeminiClientEngine {
     private final int REDIRECTLIMIT = 5;
-    private final int PORTBYDEFAULT = 1958;
     private final int SLOWDOWNLIMIT = 20;
 
     public void getResource(String initialUrl, String input)
@@ -29,18 +34,18 @@ public class GeminiClientEngine {
             }
             redirectCnt++;
 
-            URI uri = GeminiRequestParser.parse(url);
-            String host = uri.getHost();
-            int port = uri.getPort() > -1 ? uri.getPort() : PORTBYDEFAULT;
+            GeminiRequest geminiRequest = GeminiRequestParser.parse(url);
+            String host = geminiRequest.getHost();
+            int port = geminiRequest.getPort();
             try (final var socket = new Socket(host, port)) {
                 final var inputStream = socket.getInputStream();
                 final var outputStream = socket.getOutputStream();
-                GeminiRequest.send(uri, outputStream);
+                GeminiProtocol.send(geminiRequest.getUrl(), outputStream);
                 GeminiReply reply = GeminiReplyParser.parse(inputStream);
                 int status = reply.getStatusCode();
                 int statusGroup = status / 10;
                 String meta = reply.getMetaData();
-
+                URI uri = new URI(geminiRequest.getUrl());
                 if (statusGroup == 1) {
                     url = handleInputRequest(uri, input);
                     continue;
