@@ -1,4 +1,4 @@
-package gemini_lite.core;
+package gemini_lite.clientCore;
 
 import java.io.InputStream;
 import java.io.InputStreamReader;

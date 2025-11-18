@@ -1,4 +1,4 @@
-package gemini_lite.core;
+package gemini_lite.clientCore;
 
 import gemini_lite.exceptions.GeminiProtocolSyntaxException;
 import java.net.URI;

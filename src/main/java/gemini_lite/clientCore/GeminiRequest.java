@@ -1,4 +1,4 @@
-package gemini_lite.core;
+package gemini_lite.clientCore;
 
 import java.io.IOException;
 import java.io.OutputStream;
