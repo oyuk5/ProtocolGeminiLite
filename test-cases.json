@@ -1,59 +1,116 @@
 [
-  {
-    "type": "client",
-    "name": "Client handles status 41(server unavailable)",
-    "url": "gemini-lite://localhost/temporaryfailure",
-    "transactions": [
-      {
+    {
+        "type": "client",
+        "name": "Client handles status 41(server unavailable)",
         "url": "gemini-lite://localhost/temporaryfailure",
-        "reply": "41 Server unavailable\r\n"
-      }
-    ],
-    "exitcode": 1,
-    "stdout": "",
-    "justification": "Section 'Status codes', subsection 'Temporary failure' in https://geminiprotocol.net/docs/protocol-specification.gmi 41 means Server is down for maintenance or overloaded. Since the request was not successful and content was not retrieved, the client must terminate with exit code 1."
+        "transactions": [
+            {
+                "url": "gemini-lite://localhost/temporaryfailure",
+                "reply": "41 Server unavailable\r\n"
+            }
+        ],
+        "exitcode": 41,
+        "stdout": "",
+        "justification": "Section 'Status codes', subsection 'Temporary failure' in https://geminiprotocol.net/docs/protocol-specification.gmi 41 means Server is down for maintenance or overloaded. Since the request was not successful and content was not retrieved, the client must terminate with exit code 1."
+    },
+    {
+        "type": "client",
+        "name": "Client handles status 59 (bad request)",
+        "url": "gemini-lite://localhost/badrequest",
+        "transactions": [
+            {
+                "url": "gemini-lite://localhost/badrequest",
+                "reply": "59 Bad request\r\n"
+            }
+        ],
+        "exitcode": 59,
+        "stdout": "",
+        "justification": "Section 'Status code', subsection 'Permanent failure' of https://geminiprotocol.net/docs/protocol-specification.gmi defines status code 59 as 'Bad request'. The client must report this fatal protocol error and exit."
+    },
+    {
+        "type": "client",
+        "name": "Client rejects malformed header (missing space)",
+        "url": "gemini-lite://localhost/nospace",
+        "transactions": [
+            {
+                "url": "gemini-lite://localhost/nospace",
+                "reply": "20text/plain\r\nHello"
+            }
+        ],
+        "exitcode": 1,
+        "stdout": "",
+        "justification": "Section 'Response' of 'https://geminiprotocol.net/docs/protocol-specification.gmi' Gemini specification defines the header grammar as: <STATUS><SP><META><CR><LF>."
+    },
+    {
+        "type": "client",
+        "name": "Client refuses unsafe redirect(file://)",
+        "url": "gemini-lite://localhost/unsafe",
+        "transactions": [
+            {
+                "url": "gemini-lite://localhost/unsafe",
+                "reply": "30 file:///user/passwd\r\n"
+            }
+        ],
+        "exitcode": 1,
+        "stdout": "",
+        "justification": "While the Gemini specification does not explicitly forbid cross-protocol redirects, a secure client implementation MUST NOT automatically follow redirects to local resources."
+    },
+    {
+    "type": "server",
+    "name": "Server rejects missing scheme",
+    "documents": {},
+    "request": "localhost/index.gmi\r\n",
+    "reply_regex": "^59( .*)?$",
+    "body": "",
+    "justification": "The 'Requests' section of https://geminiprotocol.net/docs/protocol-specification.gmi defines the request grammar as 'request = absolute-URI CRLF'. A request missing 'gemini-lite://' violates this grammar and must be rejected with status 59."
   },
   {
-    "type": "client",
-    "name": "Client handles status 59 (bad request)",
-    "url": "gemini-lite://localhost/badrequest",
-    "transactions": [
-      {
-        "url": "gemini-lite://localhost/badrequest",
-        "reply": "59 Bad request\r\n"
+    "type": "server",
+    "name": "Server handles nested paths",
+    "documents": {
+      "a": {
+        "b": {
+          "c": {
+            "d.txt": "Deep"
+          }
+        }
       }
-    ],
-    "exitcode": 1,
-    "stdout": "",
-    "justification": "Section 'Status code', subsection 'Permanent failure' of https://geminiprotocol.net/docs/protocol-specification.gmi defines status code 59 as 'Bad request'. The client must report this fatal protocol error and exit."
+    },
+    "request": "gemini-lite://localhost/a/b/c/d.txt\r\n",
+    "reply_regex": "^20 text/plain",
+    "body": "Deep Content",
+    "justification": "Well-done file server must be able to traverse the directory tree recursively to serve content located in nested subdirectories, not just the document root."
   },
-{
-    "type": "client",
-    "name": "Client rejects malformed header (missing space)",
-    "url": "gemini-lite://localhost/nospace",
-    "transactions": [
-      {
-        "url": "gemini-lite://localhost/nospace",
-        "reply": "20text/plain\r\nHello"
-      }
-    ],
-    "exitcode": 1,
-    "stdout": "",
-    "justification": "Section 'Response' of 'https://geminiprotocol.net/docs/protocol-specification.gmi' Gemini specification defines the header grammar as: <STATUS><SP><META><CR><LF>."
+  {
+    "type": "server",
+    "name": "Server handles empty path",
+    "documents": {
+      "index.gmi": "Content"
+    },
+    "request": "gemini-lite://localhost\r\n",
+    "reply_regex": "^20 text/gemini",
+    "body": "Content",
+    "justification": "Section 'Requests' of https://geminiprotocol.net/docs/protocol-specification.gmi states: 'a server MUST be able to deal with an empty path'."
   },
-{
-    "type": "client",
-    "name": "Client refuses unsafe redirect(file://)",
-    "url": "gemini-lite://localhost/unsafe",
-    "transactions": [
-      {
-        "url": "gemini-lite://localhost/unsafe",
-        "reply": "30 file:///user/passwd\r\n"
-      }
-    ],
-    "exitcode": 1,
-    "stdout": "",
-    "justification": "While the Gemini specification does not explicitly forbid cross-protocol redirects, a secure client implementation MUST NOT automatically follow redirects to local resources."
+  {
+    "type": "server",
+    "name": "Server handles Mixed Case Extensions",
+    "documents": {
+      "FILE.TXT": "Content"
+    },
+    "request": "gemini-lite://localhost/README.TXT\r\n",
+    "reply_regex": "^20 text/plain",
+    "body": "Content",
+    "justification": "MIME type detection should be case-insensitive."
+  },
+  {
+    "type": "server",
+    "name": "Server rejects non-printing characters",
+    "documents": {},
+    "request": "gemini-lite://localhost/index.gmi\u0007\r\n",
+    "reply_regex": "^59( .*)?$",
+    "body": "",
+    "justification": "In RFC 3986 Section 2 states that URIs MUST consist of a limited set of characters and control characters are NOT in this set. Therefore, a request containing a control character must be rejected with status 59."
   }
 
 ]
