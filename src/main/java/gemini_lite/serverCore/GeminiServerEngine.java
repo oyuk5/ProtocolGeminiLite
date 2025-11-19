@@ -20,13 +20,27 @@ public class GeminiServerEngine {
         this.fileHandler = new FileRequestHandler(rootPath);
     }
 
-    public void start() throws IOException, GeminiProtocolSyntaxException, URISyntaxException {
+    public void start() {
         try (ServerSocket serverSocket = new ServerSocket(port)) {
             while (true) {
-                try (Socket clientSocket = serverSocket.accept()) {
-                    processClientConnection(clientSocket);
+                try {
+                    try (Socket clientSocket = serverSocket.accept()) {
+                        try {
+                            processClientConnection(clientSocket);
+                        } catch (GeminiProtocolSyntaxException e) {
+                            sendError(clientSocket, e.getExitCode(), "Bad request");
+                        } catch (URISyntaxException e) {
+                            sendError(clientSocket, 59, "Bad URI");
+                        } catch (Exception e) {
+                            System.err.println(e.getMessage());
+                        }
+                    }
+                } catch (IOException e) {
+                    System.err.println(e.getMessage());
                 }
             }
+        } catch (IOException e) {
+            System.err.println(e.getMessage());
         }
     }
 
@@ -39,5 +53,14 @@ public class GeminiServerEngine {
 
         GeminiReply reply = fileHandler.handleRequest(request);
         GeminiProtocol.sendResponse(clientSocket.getOutputStream(), reply);
+    }
+
+    private void sendError(Socket socket, int status, String meta) {
+        try {
+                GeminiReply errorReply = new GeminiReply(status, meta, null);
+                GeminiProtocol.sendResponse(socket.getOutputStream(), errorReply);
+        } catch (IOException e) {
+            System.err.println(e.getMessage());
+        }
     }
 }

@@ -37,7 +37,7 @@ public class GeminiProtocol {
             if (bit == -1) {
                 throw new GeminiProtocolSyntaxException("Header ended before CRLF", 59);
             }
-            if (bit =='\n'){
+            if (bit == '\n') {
                 throw new GeminiProtocolSyntaxException("Single CL", 59);
             }
             if (bit == '\r') {
@@ -70,8 +70,6 @@ public class GeminiProtocol {
                     networkWriter.write(buffer, 0, charsRead);
                 }
                 networkWriter.flush();
-            } catch (Exception e) {
-                System.err.println("Error sending body: " + e.getMessage());
             }
         }
     }

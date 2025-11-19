@@ -20,8 +20,6 @@ public class Server {
             parseArgs(args);
             GeminiServerEngine engine = new GeminiServerEngine(port, path);
             engine.start();
-        } catch (GeminiProtocolSyntaxException e) {
-            System.exit(e.getExitCode());
         } catch (GeminiProtocolException e) {
             System.exit(e.getExitCode());
         } catch (Exception e) {
@@ -46,10 +44,9 @@ public class Server {
         }
     }
 
-    private static void checkArgsStructure(String[] args) {
+    private static void checkArgsStructure(String[] args)throws GeminiProtocolException {
         if (args.length == 0 || args.length > 2) {
-            System.err.println("Use: java -cp target/bcs2110-2025.jar gemini_lite.Server <directory> [<port>]");
-            System.exit(1);
+            throw  new GeminiProtocolException("Use: java -cp target/bcs2110-2025.jar gemini_lite.Server <directory> [<port>]", 1);
         }
     }
 }
