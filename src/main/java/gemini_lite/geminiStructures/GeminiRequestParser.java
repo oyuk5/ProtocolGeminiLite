@@ -24,12 +24,18 @@ public class GeminiRequestParser {
         if (uri.getHost() == null) {
             throw new GeminiProtocolSyntaxException("URL must contain a hostname", 1);
         }
+        if (uri.getUserInfo() != null) {
+            throw new GeminiProtocolSyntaxException("UserInfo is not allowed", 59);
+        }
+        if (uri.getFragment() != null) {
+            throw new GeminiProtocolSyntaxException("Fragments are not allowed", 59);
+        }
         String host = uri.getHost();
         String path = uri.getPath();
         try {
             path = URLDecoder.decode(path, StandardCharsets.UTF_8);
         } catch (Exception e) {
-            throw new MalformedURLException("URL decoding error");
+            throw new GeminiProtocolSyntaxException("URL decoding error", 59);
         }
         int port = uri.getPort() < 0 ? 1958 : uri.getPort();
 
