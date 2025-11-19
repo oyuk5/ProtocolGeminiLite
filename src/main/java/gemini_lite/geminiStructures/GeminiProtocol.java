@@ -1,6 +1,7 @@
 package gemini_lite.geminiStructures;
 
 import java.io.BufferedReader;
+import java.io.ByteArrayOutputStream;
 import java.io.EOFException;
 import java.io.IOException;
 import java.io.InputStream;
@@ -20,38 +21,45 @@ public class GeminiProtocol {
     private static final String CRLF = "\r\n";
     private static final int URLLENGTHLIMIT = 1024;
 
-    public static void send(String uri, OutputStream out) throws IOException {
+    public static void send(String uri, OutputStream outputStream) throws IOException {
         String request = uri + CRLF;
-        out.write(request.getBytes());
-        out.flush();
+        outputStream.write(request.getBytes());
+        outputStream.flush();
     }
 
-    public static GeminiRequest receiveRequest(InputStream in)
+    public static GeminiRequest receiveRequest(InputStream inputStream)
             throws GeminiProtocolSyntaxException, IOException, MalformedURLException, URISyntaxException {
-        BufferedReader br = new BufferedReader(new InputStreamReader(in, "UTF-8"));
-        String url = br.readLine();
+        ByteArrayOutputStream b = new ByteArrayOutputStream();
+        int bit;
+        while (true) {
+            bit = inputStream.read();
 
-        if (url == null) {
-            return null;
-        }
-        if (url.getBytes("UTF-8").length > URLLENGTHLIMIT) {
-            throw new GeminiProtocolSyntaxException("URL too long", URLLENGTHLIMIT);
-        }
-        try {
-            return GeminiRequestParser.parse(url);
-        } catch (MalformedURLException e) {
-            throw new IOException(e.getMessage());
-        }
+            if (bit == -1) {
+                throw new GeminiProtocolSyntaxException("Header ended before CRLF", 59);
+            }
+            if (bit == '\r') {
+                bit = inputStream.read();
+                if (bit == '\n') {
+                    return GeminiRequestParser.parse(new String(b.toByteArray(), StandardCharsets.UTF_8));
+                } else {
+                    throw new GeminiProtocolSyntaxException("CL does not follow CR", 59);
+                }
+            }
+            b.write(bit);
 
+            if (b.size() > URLLENGTHLIMIT) {
+                throw new GeminiProtocolSyntaxException("URL is too long", URLLENGTHLIMIT);
+            }
+        }
     }
 
-    public static void sendResponse(OutputStream out, GeminiReply reply) throws IOException {
+    public static void sendResponse(OutputStream outputStream, GeminiReply reply) throws IOException {
         String header = reply.getStatusCode() + " " + reply.getMetaData() + CRLF;
-        out.write(header.getBytes(StandardCharsets.UTF_8));
-        out.flush();
+        outputStream.write(header.getBytes(StandardCharsets.UTF_8));
+        outputStream.flush();
 
         if (reply.getBody() != null) {
-            OutputStreamWriter networkWriter = new OutputStreamWriter(out, StandardCharsets.UTF_8);
+            OutputStreamWriter networkWriter = new OutputStreamWriter(outputStream, StandardCharsets.UTF_8);
             char[] buffer = new char[4096];
             int charsRead;
             try (Reader fileReader = reply.getBody()) {

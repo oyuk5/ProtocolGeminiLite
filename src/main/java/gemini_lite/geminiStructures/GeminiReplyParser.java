@@ -72,7 +72,7 @@ public class GeminiReplyParser {
                 if (bit == '\n') {
                     return new String(b.toByteArray(), StandardCharsets.UTF_8);
                 } else {
-                    throw new GeminiProtocolSyntaxException("CL Does not follow CR", 1);
+                    throw new GeminiProtocolSyntaxException("CL does not follow CR", 1);
                 }
             }
             b.write(bit);
