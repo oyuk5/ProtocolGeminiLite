@@ -1,9 +1,13 @@
 package gemini_lite;
 
 import java.nio.file.Paths;
+
 import gemini_lite.serverCore.GeminiServerEngine;
+
 import java.nio.file.Path;
+
 import gemini_lite.exceptions.GeminiProtocolException;
+import gemini_lite.exceptions.GeminiProtocolSyntaxException;
 
 public class Server {
     private static final int DEFAULTPORT = 1958;

@@ -15,27 +15,18 @@ public class GeminiServerEngine {
     private final int port;
     private final FileRequestHandler fileHandler;
 
-    public GeminiServerEngine(int port, Path rootPath) {
+    public GeminiServerEngine(int port, Path rootPath) throws IOException {
         this.port = port;
         this.fileHandler = new FileRequestHandler(rootPath);
     }
 
-    public void start() {
+    public void start() throws IOException, GeminiProtocolSyntaxException, URISyntaxException {
         try (ServerSocket serverSocket = new ServerSocket(port)) {
-            System.out.println("Server started on port " + port);
-
             while (true) {
-                try {
-                    try (Socket clientSocket = serverSocket.accept()) {
-                        processClientConnection(clientSocket);
-
-                    }
-                } catch (IOException | URISyntaxException e) {
-                    System.err.println("Client processing error: " + e.getMessage());
+                try (Socket clientSocket = serverSocket.accept()) {
+                    processClientConnection(clientSocket);
                 }
             }
-        } catch (IOException e) {
-            System.exit(1);
         }
     }
 
