@@ -37,6 +37,9 @@ public class GeminiProtocol {
             if (bit == -1) {
                 throw new GeminiProtocolSyntaxException("Header ended before CRLF", 59);
             }
+            if (bit =='\n'){
+                throw new GeminiProtocolSyntaxException("Single CL", 59);
+            }
             if (bit == '\r') {
                 bit = inputStream.read();
                 if (bit == '\n') {
