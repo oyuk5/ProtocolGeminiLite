@@ -20,7 +20,12 @@ public class Server {
             parseArgs(args);
             GeminiServerEngine engine = new GeminiServerEngine(port, path);
             engine.start();
-        } catch (GeminiProtocolException e) {
+        } 
+        catch (GeminiProtocolSyntaxException e) {
+            System.err.println("Syntax Error (Code " + e.getExitCode() + "): " + e.getMessage());
+            System.exit(e.getExitCode());
+        }
+        catch (GeminiProtocolException e) {
             System.err.println("Protocol Error (Code " + e.getExitCode() + "): " + e.getMessage());
             System.exit(e.getExitCode());
         } catch (Exception e) {
