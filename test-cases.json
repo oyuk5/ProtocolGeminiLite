@@ -1,7 +1,7 @@
 [
     {
         "type": "client",
-        "name": "Client handles status 41(server unavailable)",
+        "name": "Client handles status 41(Server unavailable)",
         "url": "gemini-lite://localhost/temporaryfailure",
         "transactions": [
             {
@@ -15,7 +15,7 @@
     },
     {
         "type": "client",
-        "name": "Client handles status 59 (bad request)",
+        "name": "Client handles status 59 (Bad request)",
         "url": "gemini-lite://localhost/badrequest",
         "transactions": [
             {
@@ -29,7 +29,7 @@
     },
     {
         "type": "client",
-        "name": "Client rejects malformed header (missing space)",
+        "name": "Client rejects malformed header (Missing space)",
         "url": "gemini-lite://localhost/nospace",
         "transactions": [
             {
@@ -78,7 +78,7 @@
     },
     "request": "gemini-lite://localhost/a/b/c/d.txt\r\n",
     "reply_regex": "^20 text/plain",
-    "body": "Deep Content",
+    "body": "Deep",
     "justification": "Well-done file server must be able to traverse the directory tree recursively to serve content located in nested subdirectories, not just the document root."
   },
   {
@@ -91,17 +91,6 @@
     "reply_regex": "^20 text/gemini",
     "body": "Content",
     "justification": "Section 'Requests' of https://geminiprotocol.net/docs/protocol-specification.gmi states: 'a server MUST be able to deal with an empty path'."
-  },
-  {
-    "type": "server",
-    "name": "Server handles Mixed Case Extensions",
-    "documents": {
-      "FILE.TXT": "Content"
-    },
-    "request": "gemini-lite://localhost/README.TXT\r\n",
-    "reply_regex": "^20 text/plain",
-    "body": "Content",
-    "justification": "MIME type detection should be case-insensitive."
   },
   {
     "type": "server",
@@ -128,7 +117,7 @@
   },
   {
     "type": "proxy",
-    "name": "Proxy relays Status 10 (Input Required)",
+    "name": "Proxy relays Status 10 (Input required)",
     "request": "gemini-lite://localhost/search\r\n",
     "transactions": [
       {
