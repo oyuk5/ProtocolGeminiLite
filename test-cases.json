@@ -9,7 +9,7 @@
                 "reply": "41 Server unavailable\r\n"
             }
         ],
-        "exitcode": 41,
+        "exitcode": 1,
         "stdout": "",
         "justification": "Section 'Status codes', subsection 'Temporary failure' in https://geminiprotocol.net/docs/protocol-specification.gmi 41 means Server is down for maintenance or overloaded. Since the request was not successful and content was not retrieved, the client must terminate with exit code 1."
     },
