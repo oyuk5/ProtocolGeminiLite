@@ -105,7 +105,7 @@
     "type": "proxy",
     "name": "Proxy relays Status 50 (Permanent failure)",
     "request": "gemini-lite://localhost/permanentfail\r\n",
-    "transactions": [
+    "server_transactions": [
       {
         "url": "gemini-lite://localhost/permanentfail",
         "reply": "50 Permanent failure\r\n"
@@ -113,13 +113,13 @@
     ],
     "reply_regex": "^50( .*)?$",
     "body": "",
-    "justification": "Common sense proxy behavior: if the server returns a Permanent failure (50), the proxy must relay this status code unmodified to the client so the user knows the resource fails."
+    "justification": "Common sense proxy behavior: if the upstream server returns a Permanent failure (50), the proxy must relay this status code unmodified to the client so the user knows the resource failed at the source."
   },
   {
     "type": "proxy",
     "name": "Proxy relays Status 10 (Input required)",
     "request": "gemini-lite://localhost/search\r\n",
-    "transactions": [
+    "server_transactions": [
       {
         "url": "gemini-lite://localhost/search",
         "reply": "10 Enter query\r\n"
@@ -127,7 +127,8 @@
     ],
     "reply_regex": "^10( .*)?$",
     "body": "",
-    "justification": "Section 'Status codes', subsection 'Input Expected' of https://geminiprotocol.net/docs/protocol-specification.gmi defines status 10 as 'Input'. Proxies must support interactive applications by relaying this status code to the client, enabling the user to provide the requested query."
+    "justification": "Section 'Status codes', subsection 'Input Expected' of https://geminiprotocol.net/docs/protocol-specification.gmi defines status 10 as 'Input'. Proxies must transparently relay this to support interactive applications."
   }
+
 
 ]
