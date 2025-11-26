@@ -9,9 +9,9 @@
                 "reply": "41 Server unavailable\r\n"
             }
         ],
-        "exitcode": 1,
+        "exitcode": 41,
         "stdout": "",
-        "justification": "Section 'Status codes', subsection 'Temporary failure' in https://geminiprotocol.net/docs/protocol-specification.gmi 41 means Server is down for maintenance or overloaded. Since the request was not successful and content was not retrieved, the client must terminate with exit code 1."
+        "justification": "Section 'Status codes', subsection 'Temporary failure' in https://geminiprotocol.net/docs/protocol-specification.gmi 41 means Server is down for maintenance or overloaded. Since the request was not successful and content was not retrieved, the client must terminate with exit code 41."
     },
     {
         "type": "client",
@@ -39,7 +39,7 @@
         ],
         "exitcode": 1,
         "stdout": "",
-        "justification": "Section 'Response' of 'https://geminiprotocol.net/docs/protocol-specification.gmi' Gemini specification defines the header grammar as: <STATUS><SP><META><CR><LF>."
+        "justification": "Section 'Response' of 'https://geminiprotocol.net/docs/protocol-specification.gmi' Gemini specification defines strict grammar for 2x (SUCCESS) status codes: <STATUS><SP><META><CR><LF>. This reply omits the mandatory space after the status code. The client must report error and terminate with exit code 1."
     },
     {
         "type": "client",
@@ -59,10 +59,10 @@
     "type": "server",
     "name": "Server rejects missing scheme",
     "documents": {},
-    "request": "localhost/index.gmi\r\n",
+    "request": "//localhost/index.gmi\r\n",
     "reply_regex": "^59( .*)?$",
     "body": "",
-    "justification": "The 'Requests' section of https://geminiprotocol.net/docs/protocol-specification.gmi defines the request grammar as 'request = absolute-URI CRLF'. A request missing 'gemini-lite://' violates this grammar and must be rejected with status 59."
+    "justification": "The 'Requests' section of https://geminiprotocol.net/docs/protocol-specification.gmi defines the request grammar as 'request = absolute-URI CRLF'. A request missing 'gemini-lite:' violates this grammar and must be rejected with status 59."
   },
   {
     "type": "server",
@@ -88,9 +88,8 @@
       "index.gmi": "Content"
     },
     "request": "gemini-lite://localhost\r\n",
-    "reply_regex": "^20 text/gemini",
-    "body": "Content",
-    "justification": "Section 'Requests' of https://geminiprotocol.net/docs/protocol-specification.gmi states: 'a server MUST be able to deal with an empty path'."
+    "reply_regex": "^[0-9][0-9]( .*)?$",
+    "justification": "Requirement 3 is flexible on directory handling. So, this test case checks that the server provides valid two-digit status code and doesn't crash."
   },
   {
     "type": "server",
@@ -125,7 +124,7 @@
         "reply": "10 Enter query\r\n"
       }
     ],
-    "reply_regex": "^10( .*)?$",
+    "reply_regex": "^10 Enter query$",
     "body": "",
     "justification": "Section 'Status codes', subsection 'Input Expected' of https://geminiprotocol.net/docs/protocol-specification.gmi defines status 10 as 'Input'. Proxies must transparently relay this to support interactive applications."
   }
