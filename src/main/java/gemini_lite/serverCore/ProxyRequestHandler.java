@@ -9,7 +9,7 @@ public class ProxyRequestHandler implements RequestHandler {
     public GeminiReply handleRequest(GeminiRequest request) {
         try {
             GeminiClientEngine client = new GeminiClientEngine();
-            return client.getResource(request.getUrl(), null);
+            return client.getResource(request.getUrl(), null,true);
 
         } catch (Exception e) {
             return new GeminiReply(43, "Proxy error: " + e.getMessage(), null);

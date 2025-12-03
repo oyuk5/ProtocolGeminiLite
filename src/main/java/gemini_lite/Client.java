@@ -16,7 +16,7 @@ public class Client {
             String initialUrl = args[0];
             String optionalInput = args.length > 1 ? args[1] : null;
             GeminiClientEngine engine = new GeminiClientEngine();
-            engine.getResource(initialUrl, optionalInput);
+            engine.getResource(initialUrl, optionalInput,false);
             System.out.flush();
             System.exit(0);
         } catch (GeminiProtocolException e) {

@@ -22,7 +22,7 @@ public class GeminiClientEngine {
     private final int REDIRECTLIMIT = 5;
     private final int SLOWDOWNLIMIT = 20;
 
-    public GeminiReply getResource(String initialUrl, String input)
+    public GeminiReply getResource(String initialUrl, String input, boolean isProxy)
             throws GeminiProtocolException, URISyntaxException, IOException {
         String url = initialUrl;
         int redirectCnt = 0;
@@ -59,12 +59,17 @@ public class GeminiClientEngine {
                 String meta = reply.getMetaData();
                 URI uri = new URI(geminiRequest.getUrl());
                 if (statusGroup == 1) {
+                    if (!isProxy){
                     url = handleInputRequest(uri, input);
                     continue;
+                    }
+                    else{
+                        return reply;
+                    }
                 }
                 if ((statusGroup == 2)) {
                     handleSuccess(reply);
-                    continue;
+                    return reply;
                 }
                 if (statusGroup == 3) {
                     url = handleRedirect(meta, uri);
