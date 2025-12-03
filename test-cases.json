@@ -1,61 +1,61 @@
 [
-    {
-        "type": "client",
-        "name": "Client handles status 41(Server unavailable)",
+  {
+    "type": "client",
+    "name": "Client handles status 41(Server unavailable)",
+    "url": "gemini-lite://localhost/temporaryfailure",
+    "transactions": [
+      {
         "url": "gemini-lite://localhost/temporaryfailure",
-        "transactions": [
-            {
-                "url": "gemini-lite://localhost/temporaryfailure",
-                "reply": "41 Server unavailable\r\n"
-            }
-        ],
-        "exitcode": 41,
-        "stdout": "",
-        "justification": "Section 'Status codes', subsection 'Temporary failure' in https://geminiprotocol.net/docs/protocol-specification.gmi 41 means Server is down for maintenance or overloaded. Since the request was not successful and content was not retrieved, the client must terminate with exit code 41."
-    },
-    {
-        "type": "client",
-        "name": "Client handles status 59 (Bad request)",
+        "reply": "41 Server unavailable\r\n"
+      }
+    ],
+    "exitcode": 41,
+    "stdout": "",
+    "justification": "Section 'Status codes', subsection 'Temporary failure' in https://geminiprotocol.net/docs/protocol-specification.gmi 41 means Server is down for maintenance or overloaded. Since the request was not successful and content was not retrieved, the client must terminate with exit code 41."
+  },
+  {
+    "type": "client",
+    "name": "Client handles status 59 (Bad request)",
+    "url": "gemini-lite://localhost/badrequest",
+    "transactions": [
+      {
         "url": "gemini-lite://localhost/badrequest",
-        "transactions": [
-            {
-                "url": "gemini-lite://localhost/badrequest",
-                "reply": "59 Bad request\r\n"
-            }
-        ],
-        "exitcode": 59,
-        "stdout": "",
-        "justification": "Section 'Status code', subsection 'Permanent failure' of https://geminiprotocol.net/docs/protocol-specification.gmi defines status code 59 as 'Bad request'. The client must report this fatal protocol error and exit."
-    },
-    {
-        "type": "client",
-        "name": "Client rejects malformed header (Missing space)",
+        "reply": "59 Bad request\r\n"
+      }
+    ],
+    "exitcode": 59,
+    "stdout": "",
+    "justification": "Section 'Status code', subsection 'Permanent failure' of https://geminiprotocol.net/docs/protocol-specification.gmi defines status code 59 as 'Bad request'. The client must report this fatal protocol error and exit."
+  },
+  {
+    "type": "client",
+    "name": "Client rejects malformed header (Missing space)",
+    "url": "gemini-lite://localhost/nospace",
+    "transactions": [
+      {
         "url": "gemini-lite://localhost/nospace",
-        "transactions": [
-            {
-                "url": "gemini-lite://localhost/nospace",
-                "reply": "20text/plain\r\nHello"
-            }
-        ],
-        "exitcode": 1,
-        "stdout": "",
-        "justification": "Section 'Response' of 'https://geminiprotocol.net/docs/protocol-specification.gmi' Gemini specification defines strict grammar for 2x (SUCCESS) status codes: <STATUS><SP><META><CR><LF>. This reply omits the mandatory space after the status code. The client must report error and terminate with exit code 1."
-    },
-    {
-        "type": "client",
-        "name": "Client refuses unsafe redirect(file://)",
+        "reply": "20text/plain\r\nHello"
+      }
+    ],
+    "exitcode": 1,
+    "stdout": "",
+    "justification": "Section 'Response' of 'https://geminiprotocol.net/docs/protocol-specification.gmi' Gemini specification defines strict grammar for 2x (SUCCESS) status codes: <STATUS><SP><META><CR><LF>. This reply omits the mandatory space after the status code. The client must report error and terminate with exit code 1."
+  },
+  {
+    "type": "client",
+    "name": "Client refuses unsafe redirect(file://)",
+    "url": "gemini-lite://localhost/unsafe",
+    "transactions": [
+      {
         "url": "gemini-lite://localhost/unsafe",
-        "transactions": [
-            {
-                "url": "gemini-lite://localhost/unsafe",
-                "reply": "30 file:///user/passwd\r\n"
-            }
-        ],
-        "exitcode": 1,
-        "stdout": "",
-        "justification": "While the Gemini specification does not explicitly forbid cross-protocol redirects, a secure client implementation MUST NOT automatically follow redirects to local resources."
-    },
-    {
+        "reply": "30 file:///user/passwd\r\n"
+      }
+    ],
+    "exitcode": 1,
+    "stdout": "",
+    "justification": "While the Gemini specification does not explicitly forbid cross-protocol redirects, a secure client implementation MUST NOT automatically follow redirects to local resources."
+  },
+  {
     "type": "server",
     "name": "Server rejects missing scheme",
     "documents": {},
@@ -84,9 +84,7 @@
   {
     "type": "server",
     "name": "Server handles empty path",
-    "documents": {
-      "index.gmi": "Content"
-    },
+    "documents": {},
     "request": "gemini-lite://localhost\r\n",
     "reply_regex": "^[0-9][0-9]( .*)?$",
     "justification": "Requirement 3 is flexible on directory handling. So, this test case checks that the server provides valid two-digit status code and doesn't crash."
@@ -128,6 +126,4 @@
     "body": "",
     "justification": "Section 'Status codes', subsection 'Input Expected' of https://geminiprotocol.net/docs/protocol-specification.gmi defines status 10 as 'Input'. Proxies must transparently relay this to support interactive applications."
   }
-
-
 ]
