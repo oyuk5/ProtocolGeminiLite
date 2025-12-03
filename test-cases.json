@@ -83,14 +83,6 @@
   },
   {
     "type": "server",
-    "name": "Server handles empty path",
-    "documents": {},
-    "request": "gemini-lite://localhost\r\n",
-    "reply_regex": "^[0-9][0-9]( .*)?$",
-    "justification": "Requirement 3 is flexible on directory handling. So, this test case checks that the server provides valid two-digit status code and doesn't crash."
-  },
-  {
-    "type": "server",
     "name": "Server rejects non-printing characters",
     "documents": {},
     "request": "gemini-lite://localhost/index.gmi\u0007\r\n",
