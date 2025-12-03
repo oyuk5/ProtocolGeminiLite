@@ -69,7 +69,6 @@ public class GeminiClientEngine {
                     }
                 }
                 if ((statusGroup == 2)) {
-                    handleSuccess(reply);
                     return reply;
                 }
                 if (statusGroup == 3) {
@@ -122,15 +121,6 @@ public class GeminiClientEngine {
         return sb.toString();
     }
 
-    private void handleSuccess(GeminiReply reply) throws IOException {
-        Reader bodyReader = reply.getBody();
-        if (bodyReader != null) {
-            PrintWriter writer = new PrintWriter(System.out);
-            bodyReader.transferTo(writer);
-            writer.flush();
-            System.out.flush();
-        }
-    }
 
     private String handleRedirect(String newUrl, URI oldUrl)
             throws GeminiProtocolSyntaxException, URISyntaxException, GeminiProtocolException {
