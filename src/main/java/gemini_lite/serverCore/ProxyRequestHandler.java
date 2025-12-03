@@ -1,15 +1,18 @@
 package gemini_lite.serverCore;
 
-import java.net.URI;
-
+import gemini_lite.clientCore.GeminiClientEngine;
 import gemini_lite.geminiStructures.GeminiReply;
 import gemini_lite.geminiStructures.GeminiRequest;
 
 public class ProxyRequestHandler implements RequestHandler {
     @Override
     public GeminiReply handleRequest(GeminiRequest request) {
-        String host = request.getHost();
-        int port = request.getPort();
-        return null;
+        try {
+            GeminiClientEngine client = new GeminiClientEngine();
+            return client.getResource(request.getUrl(), null);
+
+        } catch (Exception e) {
+            return new GeminiReply(43, "Proxy error: " + e.getMessage(), null);
+        }
     }
 }

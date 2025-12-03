@@ -8,6 +8,7 @@ import java.nio.file.Path;
 
 import gemini_lite.exceptions.GeminiProtocolException;
 import gemini_lite.exceptions.GeminiProtocolSyntaxException;
+import gemini_lite.serverCore.FileRequestHandler;
 
 public class Server {
     private static final int DEFAULTPORT = 1958;
@@ -18,7 +19,7 @@ public class Server {
         try {
             checkArgsStructure(args);
             parseArgs(args);
-            GeminiServerEngine engine = new GeminiServerEngine(port, path);
+            GeminiServerEngine engine = new GeminiServerEngine(port, new FileRequestHandler(path));
             engine.start();
         } catch (GeminiProtocolException e) {
             System.exit(e.getExitCode());

@@ -13,11 +13,11 @@ import java.nio.file.Path;
 
 public class GeminiServerEngine {
     private final int port;
-    private final FileRequestHandler fileHandler;
+    private final RequestHandler requestHandler; 
 
-    public GeminiServerEngine(int port, Path rootPath) throws IOException {
+    public GeminiServerEngine(int port, RequestHandler requestHandler) {
         this.port = port;
-        this.fileHandler = new FileRequestHandler(rootPath);
+        this.requestHandler = requestHandler;
     }
 
     public void start() {
@@ -51,14 +51,14 @@ public class GeminiServerEngine {
             return;
         }
 
-        GeminiReply reply = fileHandler.handleRequest(request);
+        GeminiReply reply = requestHandler.handleRequest(request);
         GeminiProtocol.sendResponse(clientSocket.getOutputStream(), reply);
     }
 
     private void sendError(Socket socket, int status, String meta) {
         try {
-                GeminiReply errorReply = new GeminiReply(status, meta, null);
-                GeminiProtocol.sendResponse(socket.getOutputStream(), errorReply);
+            GeminiReply errorReply = new GeminiReply(status, meta, null);
+            GeminiProtocol.sendResponse(socket.getOutputStream(), errorReply);
         } catch (IOException e) {
             System.err.println(e.getMessage());
         }

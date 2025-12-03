@@ -22,7 +22,7 @@ public class GeminiClientEngine {
     private final int REDIRECTLIMIT = 5;
     private final int SLOWDOWNLIMIT = 20;
 
-    public void getResource(String initialUrl, String input)
+    public GeminiReply getResource(String initialUrl, String input)
             throws GeminiProtocolException, URISyntaxException, IOException {
         String url = initialUrl;
         int redirectCnt = 0;
@@ -37,6 +37,18 @@ public class GeminiClientEngine {
             GeminiRequest geminiRequest = GeminiRequestParser.parse(url);
             String host = geminiRequest.getHost();
             int port = geminiRequest.getPort();
+            String proxyEnv = System.getenv("GEMINI_LITE_PROXY");
+            if (proxyEnv != null) {
+                String[] parts = proxyEnv.split(":");
+               if (parts.length == 2) {
+                    try {
+                        host = parts[0];
+                        port = Integer.parseInt(parts[1]); 
+                    } catch (NumberFormatException e) {
+                        System.err.println("Invalid proxy port");
+                    }
+                }
+            }
             try (final var socket = new Socket(host, port)) {
                 final var inputStream = socket.getInputStream();
                 final var outputStream = socket.getOutputStream();
@@ -52,7 +64,7 @@ public class GeminiClientEngine {
                 }
                 if ((statusGroup == 2)) {
                     handleSuccess(reply);
-                    return;
+                    continue;
                 }
                 if (statusGroup == 3) {
                     url = handleRedirect(meta, uri);
@@ -76,6 +88,7 @@ public class GeminiClientEngine {
                     }
                     throw new GeminiProtocolException("Server Failure: " + meta, status);
                 }
+                return reply;
 
             }
         }
