@@ -40,16 +40,17 @@ public class GeminiClientEngine {
             String proxyEnv = System.getenv("GEMINI_LITE_PROXY");
             if (proxyEnv != null) {
                 String[] parts = proxyEnv.split(":");
-               if (parts.length == 2) {
+                if (parts.length == 2) {
                     try {
                         host = parts[0];
-                        port = Integer.parseInt(parts[1]); 
+                        port = Integer.parseInt(parts[1]);
                     } catch (NumberFormatException e) {
                         System.err.println("Invalid proxy port");
                     }
                 }
             }
-            try (final var socket = new Socket(host, port)) {
+            Socket socket = new Socket(host, port);
+            try {
                 final var inputStream = socket.getInputStream();
                 final var outputStream = socket.getOutputStream();
                 GeminiProtocol.send(geminiRequest.getUrl(), outputStream);
@@ -59,11 +60,11 @@ public class GeminiClientEngine {
                 String meta = reply.getMetaData();
                 URI uri = new URI(geminiRequest.getUrl());
                 if (statusGroup == 1) {
-                    if (!isProxy){
-                    url = handleInputRequest(uri, input);
-                    continue;
-                    }
-                    else{
+                    if (!isProxy) {
+                        socket.close();
+                        url = handleInputRequest(uri, input);
+                        continue;
+                    } else {
                         return reply;
                     }
                 }
@@ -72,14 +73,15 @@ public class GeminiClientEngine {
                     return reply;
                 }
                 if (statusGroup == 3) {
+                    socket.close();
                     url = handleRedirect(meta, uri);
                     continue;
                 }
                 if (statusGroup == 4 || statusGroup == 5) {
-                    //slow down
+                    // slow down
                     if (status == 44) {
-
-                        if (++slowDownCnt>SLOWDOWNLIMIT){
+                        socket.close();
+                        if (++slowDownCnt > SLOWDOWNLIMIT) {
                             throw new GeminiProtocolException("Maximum limit of slow down tries reached", status);
                         }
                         try {
@@ -91,10 +93,12 @@ public class GeminiClientEngine {
                         delay = delay * 2;
                         continue;
                     }
-                    throw new GeminiProtocolException("Server Failure: " + meta, status);
+                    return reply;
                 }
                 return reply;
-
+            } catch (Exception e) {
+                socket.close();
+                throw e;
             }
         }
     }
