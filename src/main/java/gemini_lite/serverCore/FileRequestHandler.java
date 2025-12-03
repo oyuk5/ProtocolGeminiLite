@@ -8,16 +8,16 @@ import java.nio.file.Path;
 import gemini_lite.geminiStructures.GeminiReply;
 import gemini_lite.geminiStructures.GeminiRequest;
 
-public class FileRequestHandler {
+public class FileRequestHandler implements RequestHandler {
     private final String INDEX = "index.gmi";
     private final Path root;
 
     public FileRequestHandler(Path docRoot) {
         this.root = docRoot;
     }
-
+    @Override
     public GeminiReply handleRequest(GeminiRequest request) {
-        String urlPath = request.path;
+        String urlPath = request.getPath();
 
         if (urlPath == null || urlPath.equals("/")) {
             urlPath = "/" + INDEX;

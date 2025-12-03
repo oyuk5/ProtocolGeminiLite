@@ -1,10 +1,10 @@
 package gemini_lite.geminiStructures;
 
 public class GeminiRequest {
-    public final String url;
-    public final String path;
-    public final String host;
-    public final int port;
+    private final String url;
+    private final String path;
+    private final String host;
+    private final int port;
 
     public GeminiRequest(String url, String path, String host, int port) {
         this.url = url;
