@@ -22,9 +22,7 @@ Input requests are handled using the function handleRedirect in the GeminiClient
 5. The resulting string is returned to the main loop to initiate a new request.
 (Insert user documentation for your program here. Include command-line usage instructions.)
 
-### Bonus enhancements
 
-(If you attempt any bonus enhancements, document them in this section.)
 
 ## Gemini Lite Server Program
 ### Handling Directory requests 
@@ -342,7 +340,7 @@ IPv6 таблица маршрута
   0   9000 ::/0                     2620:9b::1900:1
 ===========================================================================
 ```
-(Include content as specified in labs)
+
 
 ## Reflection on Gemini Lite
 
