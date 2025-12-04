@@ -83,6 +83,7 @@ ilia.kazakhstan.tortilla.lab-kale. IN A 10.1.0.138
 1. Discovering the nameserver for lab-kale:
 Command: dig -t ns lab-kale
 Output:
+```
 ; <<>> DiG 9.18.41-1~deb12u1-Debian <<>> -t ns lab-kale
 ;; global options: +cmd
 ;; Got answer:
@@ -105,9 +106,10 @@ ns1.lab-kale.           10      IN      A       10.1.0.100
 ;; SERVER: 10.1.0.1#53(10.1.0.1) (UDP)
 ;; WHEN: Thu Nov 20 12:17:36 CET 2025
 ;; MSG SIZE  rcvd: 99
-
+```
 Command: dig ns1.lab-kale
 Output:
+```
 ; <<>> DiG 9.18.41-1~deb12u1-Debian <<>> ns1.lab-kale
 ;; global options: +cmd
 ;; Got answer:
@@ -127,10 +129,11 @@ ns1.lab-kale. 		10 	IN 	A 	10.1.0.100
 ;; SERVER: 10.1.0.1#53(10.1.0.1) (UDP)
 ;; WHEN: Thu Nov 20 12:18:10 CET 2025
 ;; MSG SIZE  rcvd: 85
-
+```
 2. Querying the root server for tortilla.lab-kale:
 Command: dig @10.1.0.100 tortilla.lab-kale
 Output: 
+```
 ; <<>> DiG 9.18.41-1~deb12u1-Debian <<>> @10.1.0.100 tortilla.lab-kale
 ; (1 server found)
 ;; global options: +cmd
@@ -155,10 +158,11 @@ ns1.tortilla.lab-kale.  10      IN      A       10.1.0.132
 ;; SERVER: 10.1.0.100#53(10.1.0.100) (UDP)
 ;; WHEN: Thu Nov 20 12:21:29 CET 2025
 ;; MSG SIZE  rcvd: 108
-
+```
 3. Querying the second-level nameserver:
 Command: dig @10.1.0.132 kazakhstan.tortilla.lab-kale
 Output:
+```
 ; <<>> DiG 9.18.41-1~deb12u1-Debian <<>> @10.1.0.132 kazakhstan.tortilla.lab-kale
 ; (1 server found)
 ;; global options: +cmd
@@ -183,10 +187,11 @@ ns1.kazakhstan.tortilla.lab-kale. 10 IN A       10.1.0.138
 ;; SERVER: 10.1.0.132#53(10.1.0.132) (UDP)
 ;; WHEN: Thu Nov 20 12:22:24 CET 2025
 ;; MSG SIZE  rcvd: 119
-
+```
 4. Final query to our Pi:
 Command: dig @10.1.0.138 gemini.kazakhstan.tortilla.lab-kale
 Output: 
+```
 ; <<>> DiG 9.18.41-1~deb12u1-Debian <<>> @10.1.0.138 gemini.kazakhstan.tortilla.lab-kale
 ; (1 server found)
 ;; global options: +cmd
@@ -208,7 +213,7 @@ kazakhstan.tortilla.lab-kale. 10 IN     SOA     ns1.tortilla.kazakhstan.lab-kale
 ;; SERVER: 10.1.0.138#53(10.1.0.138) (UDP)
 ;; WHEN: Thu Nov 20 12:24:16 CET 2025
 ;; MSG SIZE  rcvd: 171
-
+```
 We received an NXDOMAIN response because we initially omitted the gemini record from /var/lib/bind/db.zone.lab-kale. Despite this, the output demonstrates that the delegation chain works and our Pi is acting as the authoritative nameserver.
 
 ### Content of the index.gmi:
@@ -250,6 +255,7 @@ Option (1) Subnet Mask: 255.255.252.0
 Option (3) Router: 10.1.0.3
 Option (6) Domain Name Server: 10.1.0.1
 11. 
+```
 PS C:\Users\Илья> route print
 IPv4 таблица маршрута
 ===========================================================================
@@ -335,7 +341,7 @@ IPv6 таблица маршрута
   0 4294967295 2620:9b::/96             On-link
   0   9000 ::/0                     2620:9b::1900:1
 ===========================================================================
-
+```
 (Include content as specified in labs)
 
 ## Reflection on Gemini Lite
