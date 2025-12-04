@@ -368,4 +368,4 @@ IPv6 таблица маршрута
    * **How could it be improved?**
      To make Gemini Lite better, I would propose two main changes:
      1. **Persistent connections:** Allow the client to send multiple requests over a single TCP connection. This reduces latency and server CPU load.
-     2. **Header metadata:** Add a length of the header tag before the body. This allows the client to know for sure if a transfer finished correctly.
+     2. **Header metadata:** Add a length of the header tag before the body. This allows the client to know for sure if a transfer finished correctly. 
