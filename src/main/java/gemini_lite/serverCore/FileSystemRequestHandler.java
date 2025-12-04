@@ -14,6 +14,7 @@ public class FileSystemRequestHandler implements RequestHandler {
     public FileSystemRequestHandler(Path docRoot) {
         this.root = docRoot;
     }
+
     @Override
     public GeminiReply handleRequest(GeminiRequest request) {
         String urlPath = request.getPath();
@@ -41,6 +42,9 @@ public class FileSystemRequestHandler implements RequestHandler {
     }
 
     private GeminiReply createFileReply(Path file) {
+        if (file.getFileName() != null && file.getFileName().toString().length() > 255) {
+            return new GeminiReply(51, "File not found", null);
+        }
         try {
             String mime;
             if (file.toString().toLowerCase().endsWith(".gmi")) {
