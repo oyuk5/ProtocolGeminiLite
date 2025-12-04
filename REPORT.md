@@ -345,22 +345,29 @@ IPv6 таблица маршрута
 (Include content as specified in labs)
 
 ## Reflection on Gemini Lite
-1. The main difference between Gemini Lite and HTTP/1.1 response codes is complexity. HTTP uses a complex three-digit system designed for machines, with very specific error codes, because it needs to support complex web applications. In contrast, Gemini Lite uses only a two-digit system codes categorized by the actions required by the client, where The first digit dictates the client's behavior.
-It feels like the designer of the Gemini wanted to make writing a client as easy as possible. A Gemini client does not need to understand why a request failed to decide how to react. Client simply shows an error. This reduces the complexity of writing a client significantly.
-(Paragraph or short essay-style answers to the questions)
-2. Implementing a correct caching proxy for Gemini Lite is fundamentally impossible because the protocol lacks the metadata that makes caching work on the real web. In HTTP, the server tells you how long a file is valid or gives a version tag. If you have an old copy, you can ask the server if the file changed, but Gemini Lite has none of this. It delivers the raw content stream and closes the socket.
-3. Proxies must not handle redirections (3x) or 'slow down' (44) responses automatically. They must pass these codes back to the client. If a proxy follows a redirect internally, it creates a major security risk. If a user visits a trusted URL, but the proxy is redirected to a malicious site. Then the proxy fetches that malicious content silently, but user will still think he is located at the trusted URL, tricking him into thinking he is safe. To avoid this, the proxy must act as a simple pass-through. The client app must be the one to handle the redirect, so that the user is aware of the actual data source.
-4. 
-1 No, but it would be slow. The protocol is already capable of sending image files, it doesn't care about byte type. Browser can just open a new connection for every image. However, since Gemini Lite closes the connection after every single request, loading a page with 100 images would mean opening and closing 101 different connections. That is inefficient, so, while you don't have to change the protocol, adding a feature to keep the connection open would make the experience much faster.
-2 Yes. Right now, Gemtext is too simple, it only has a specific line type for hyperlinks, which means here is a destination you can click. It lacks any specific syntax to tell the browser, that it doesn't need to provide a link to this file, but actually display the picture on the page. Without changing the format to include a dedicated marker, the browser has no way to distinguish between a link to another page and an image that is supposed to be part of the layout.
-3 Yes. Gemini client is passive: it downloads one thing and waits for the user action. To support inline images, the client would have to become proactive. It would need to scan the text, find the image references, and automatically start downloading them in the background without the user doing anything.
-5. Critique of the Gemini Lite
-### Does it offer reliable delivery? 
-Yes, but only because it leans on TCP. Since Gemini Lite runs on top of TCP, it inherits TCP's guarantees. However, there is no header for the content length in the response. So client simply reads until the server closes the connection. If the connection is closed halfway through a file due to a network problem, the client might assume it received the whole file. It has no way to verify that the download is actually complete.
-### Does it make efficient use of available bandwidth?
-No, because Gemini Lite uses one connection per request. For every single file (the client must perform a full TCP handshake. If a page has 10 pictures, protocol setts up a connection 11 times, which is not efficient.
-### Is it precisely-enough specified? 
-No. For example, The spec mentions text/gemini and text/plain, but doesn't enforce a mandatory character set (like UTF-8). If a server sends a text file using different encoding but doesn't specify it in the MIME type, the client has to guess. The spec should mandate UTF-8 for everything to avoid this.
-4. How could it be improved? To make Gemini Lite better, I would propose two main changes: 
-Persistent connections: allow the client to send multiple requests over a single TCP connection. This reduces latency and server CPU load.
-Header metadata: Add a length of the header tag before the body. This allows the client to know for sure if a transfer finished correctly.
+
+1. **Comparison with HTTP/1.1:**
+   The main difference between Gemini Lite and HTTP/1.1 response codes is complexity. HTTP uses a complex three-digit system designed for machines, with very specific error codes, because it needs to support complex web applications. In contrast, Gemini Lite uses only a two-digit system codes categorized by the actions required by the client, where the first digit dictates the client's behavior. It feels like the designer of Gemini wanted to make writing a client as easy as possible. A Gemini client does not need to understand *why* a request failed to decide how to react. The client simply shows an error. This reduces the complexity of writing a client significantly.
+
+2. **Caching Proxy Challenges:**
+   Implementing a correct caching proxy for Gemini Lite is fundamentally impossible because the protocol lacks the metadata that makes caching work on the real web. In HTTP, the server tells you how long a file is valid or gives a version tag. If you have an old copy, you can ask the server if the file changed, but Gemini Lite has none of this. It delivers the raw content stream and closes the socket.
+
+3. **Proxy Redirection Handling:**
+   Proxies must not handle redirections (3x) or 'slow down' (44) responses automatically. They must pass these codes back to the client. If a proxy follows a redirect internally, it creates a major security risk. If a user visits a trusted URL, but the proxy is redirected to a malicious site, the proxy fetches that malicious content silently. The user will still think they are located at the trusted URL, tricking them into thinking they are safe. To avoid this, the proxy must act as a simple pass-through. The client app must be the one to handle the redirect, so that the user is aware of the actual data source.
+
+4. **Inline Images Implementation:**
+   1. **Protocol Changes:** No, but it would be slow. The protocol is already capable of sending image files, it doesn't care about byte type. The browser can just open a new connection for every image. However, since Gemini Lite closes the connection after every single request, loading a page with 100 images would mean opening and closing 101 different connections. That is inefficient, so, while you don't *have* to change the protocol, adding a feature to keep the connection open would make the experience much faster.
+   2. **Gemtext Format Changes:** Yes. Right now, Gemtext is too simple; it only has a specific line type for hyperlinks, which means "here is a destination you can click." It lacks any specific syntax to tell the browser that it doesn't need to provide a link to this file, but actually display the picture on the page. Without changing the format to include a dedicated marker, the browser has no way to distinguish between a link to another page and an image that is supposed to be part of the layout.
+   3. **Client Behavior:** Yes. A standard Gemini client is passive: it downloads one thing and waits for user action. To support inline images, the client would have to become proactive. It would need to scan the text, find the image references, and automatically start downloading them in the background without the user doing anything.
+
+5. **Critique of the Gemini Lite Protocol:**
+   * **Does it offer reliable delivery?**
+     Yes, but only because it leans on TCP. Since Gemini Lite runs on top of TCP, it inherits TCP's guarantees. However, there is no header for the content length in the response. So the client simply reads until the server closes the connection. If the connection is closed halfway through a file due to a network problem, the client might assume it received the whole file. It has no way to verify that the download is actually complete.
+   * **Does it make efficient use of available bandwidth?**
+     No, because Gemini Lite uses one connection per request. For every single file, the client must perform a full TCP handshake. If a page has 10 pictures, the protocol sets up a connection 11 times, which is not efficient.
+   * **Is it precisely-enough specified?**
+     No. For example, the spec mentions `text/gemini` and `text/plain`, but doesn't enforce a mandatory character set (like UTF-8). If a server sends a text file using a different encoding but doesn't specify it in the MIME type, the client has to guess. The spec should mandate UTF-8 for everything to avoid this.
+   * **How could it be improved?**
+     To make Gemini Lite better, I would propose two main changes:
+     1. **Persistent connections:** Allow the client to send multiple requests over a single TCP connection. This reduces latency and server CPU load.
+     2. **Header metadata:** Add a length of the header tag before the body. This allows the client to know for sure if a transfer finished correctly.
