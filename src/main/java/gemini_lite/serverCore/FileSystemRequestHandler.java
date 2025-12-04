@@ -4,15 +4,14 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
-
 import gemini_lite.geminiStructures.GeminiReply;
 import gemini_lite.geminiStructures.GeminiRequest;
 
-public class FileRequestHandler implements RequestHandler {
+public class FileSystemRequestHandler implements RequestHandler {
     private final String INDEX = "index.gmi";
     private final Path root;
 
-    public FileRequestHandler(Path docRoot) {
+    public FileSystemRequestHandler(Path docRoot) {
         this.root = docRoot;
     }
     @Override

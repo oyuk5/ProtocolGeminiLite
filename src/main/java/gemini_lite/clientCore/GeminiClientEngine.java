@@ -3,8 +3,6 @@ package gemini_lite.clientCore;
 import gemini_lite.exceptions.GeminiProtocolException;
 
 import java.io.IOException;
-import java.io.PrintWriter;
-import java.io.Reader;
 import java.net.Socket;
 import java.net.URI;
 import java.net.URISyntaxException;
@@ -95,7 +93,7 @@ public class GeminiClientEngine {
                     return reply;
                 }
                 return reply;
-            } catch (Exception e) {
+            } catch (GeminiProtocolException | IOException | URISyntaxException e) {
                 socket.close();
                 throw e;
             }

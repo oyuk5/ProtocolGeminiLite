@@ -1,7 +1,6 @@
 package gemini_lite.geminiStructures;
 
 import gemini_lite.exceptions.GeminiProtocolSyntaxException;
-
 import java.net.MalformedURLException;
 import java.net.URI;
 import java.net.URISyntaxException;

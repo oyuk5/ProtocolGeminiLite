@@ -4,12 +4,10 @@ import gemini_lite.exceptions.GeminiProtocolSyntaxException;
 import gemini_lite.geminiStructures.GeminiProtocol;
 import gemini_lite.geminiStructures.GeminiRequest;
 import gemini_lite.geminiStructures.GeminiReply;
-
 import java.io.IOException;
 import java.net.ServerSocket;
 import java.net.Socket;
 import java.net.URISyntaxException;
-import java.nio.file.Path;
 
 public class GeminiServerEngine {
     private final int port;

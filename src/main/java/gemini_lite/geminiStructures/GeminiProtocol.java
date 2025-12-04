@@ -51,7 +51,7 @@ public class GeminiProtocol {
             b.write(bit);
 
             if (b.size() > URLLENGTHLIMIT) {
-                throw new GeminiProtocolSyntaxException("URL is too long", 59);
+                throw new GeminiProtocolSyntaxException("URL is too long", 51);
             }
         }
     }

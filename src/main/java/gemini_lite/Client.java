@@ -4,7 +4,6 @@ import java.io.IOException;
 import java.io.PrintWriter;
 import java.io.Reader;
 import java.net.URISyntaxException;
-
 import gemini_lite.clientCore.GeminiClientEngine;
 import gemini_lite.exceptions.GeminiProtocolException;
 import gemini_lite.exceptions.GeminiProtocolSyntaxException;

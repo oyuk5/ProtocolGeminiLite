@@ -1,14 +1,10 @@
 package gemini_lite;
 
 import java.nio.file.Paths;
-
 import gemini_lite.serverCore.GeminiServerEngine;
-
 import java.nio.file.Path;
-
 import gemini_lite.exceptions.GeminiProtocolException;
-import gemini_lite.exceptions.GeminiProtocolSyntaxException;
-import gemini_lite.serverCore.FileRequestHandler;
+import gemini_lite.serverCore.FileSystemRequestHandler;
 
 public class Server {
     private static final int DEFAULTPORT = 1958;
@@ -19,7 +15,7 @@ public class Server {
         try {
             checkArgsStructure(args);
             parseArgs(args);
-            GeminiServerEngine engine = new GeminiServerEngine(port, new FileRequestHandler(path));
+            GeminiServerEngine engine = new GeminiServerEngine(port, new FileSystemRequestHandler(path));
             engine.start();
         } catch (GeminiProtocolException e) {
             System.exit(e.getExitCode());

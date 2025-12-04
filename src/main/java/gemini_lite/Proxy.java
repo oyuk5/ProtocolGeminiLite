@@ -17,7 +17,6 @@ public class Proxy {
             System.err.println("Invalid port number or format: " + args[0]);
             System.exit(1);
         } catch (Exception e) {
-            e.printStackTrace();
             System.exit(1);
         }
     }
