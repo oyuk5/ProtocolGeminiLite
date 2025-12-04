@@ -1,14 +1,12 @@
 package gemini_lite.clientCore;
 
 import gemini_lite.exceptions.GeminiProtocolException;
-
 import java.io.IOException;
 import java.net.Socket;
 import java.net.URI;
 import java.net.URISyntaxException;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
-
 import gemini_lite.exceptions.GeminiProtocolSyntaxException;
 import gemini_lite.geminiStructures.GeminiProtocol;
 import gemini_lite.geminiStructures.GeminiReply;
@@ -27,11 +25,6 @@ public class GeminiClientEngine {
         int slowDownCnt = 0;
         long delay = 1000;
         while (true) {
-            if (redirectCnt >= REDIRECTLIMIT) {
-                throw new GeminiProtocolException("Exceeded redirect count limit", 1);
-            }
-            redirectCnt++;
-
             GeminiRequest geminiRequest = GeminiRequestParser.parse(url);
             String host = geminiRequest.getHost();
             int port = geminiRequest.getPort();
@@ -70,6 +63,11 @@ public class GeminiClientEngine {
                     return reply;
                 }
                 if (statusGroup == 3) {
+                    if (redirectCnt >= REDIRECTLIMIT) {
+                        socket.close();
+                        throw new GeminiProtocolException("Exceeded redirect count limit", 1);
+                    }
+                    redirectCnt++;
                     socket.close();
                     url = handleRedirect(meta, uri);
                     continue;
