@@ -9,6 +9,7 @@ import gemini_lite.exceptions.GeminiProtocolException;
 import gemini_lite.exceptions.GeminiProtocolSyntaxException;
 
 public class GeminiReplyParser {
+    // method to parse replies
     public static GeminiReply parse(InputStream inputStream)
             throws IOException, GeminiProtocolSyntaxException, GeminiProtocolException {
         String head = readAndCheckHead(inputStream);
@@ -56,7 +57,7 @@ public class GeminiReplyParser {
         InputStreamReader bodyReader = hasBody ? new InputStreamReader(inputStream, StandardCharsets.UTF_8) : null;
         return new GeminiReply(status, meta, bodyReader);
     }
-
+    
     private static String readAndCheckHead(InputStream inputStream) throws GeminiProtocolSyntaxException, IOException {
         ByteArrayOutputStream b = new ByteArrayOutputStream();
         int bit;

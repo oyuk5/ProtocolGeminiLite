@@ -17,9 +17,11 @@ public class GeminiServerEngine {
         this.port = port;
         this.requestHandler = requestHandler;
     }
-
+    // main method for server start
     public void start() {
+        // open the server socket
         try (ServerSocket serverSocket = new ServerSocket(port)) {
+            // infinite loop to serve all requests one by one
             while (true) {
                 try {
                     try (Socket clientSocket = serverSocket.accept()) {
@@ -41,18 +43,20 @@ public class GeminiServerEngine {
             System.err.println(e.getMessage());
         }
     }
-
+    // handle a single client connection
     private void processClientConnection(Socket clientSocket)
             throws IOException, GeminiProtocolSyntaxException, URISyntaxException {
+        // receive request
         GeminiRequest request = GeminiProtocol.receiveRequest(clientSocket.getInputStream());
         if (request == null) {
             return;
         }
-
+        // generate reply
         GeminiReply reply = requestHandler.handleRequest(request);
+        // send it back to the client
         GeminiProtocol.sendResponse(clientSocket.getOutputStream(), reply);
     }
-
+        // send error to client when it occurs
     private void sendError(Socket socket, int status, String meta) {
         try {
             GeminiReply errorReply = new GeminiReply(status, meta, null);

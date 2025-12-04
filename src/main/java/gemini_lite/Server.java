@@ -15,7 +15,9 @@ public class Server {
         try {
             checkArgsStructure(args);
             parseArgs(args);
+            //create the engine with a FileSystemRequestHandler to differentiate from proxy
             GeminiServerEngine engine = new GeminiServerEngine(port, new FileSystemRequestHandler(path));
+            // start the server
             engine.start();
         } catch (GeminiProtocolException e) {
             System.exit(e.getExitCode());
@@ -23,13 +25,15 @@ public class Server {
             System.exit(1);
         }
     }
-
+    // converts args into a Path object
     private static void parseArgs(String[] args) throws GeminiProtocolException {
+        // resolve relative paths
         path = Paths.get(args[0]).toAbsolutePath().normalize();
 
         if (args.length > 1) {
             try {
                 port = Integer.parseInt(args[1]);
+                // invalid port
                 if (port < 1 || port > 65535) {
                     throw new GeminiProtocolException("Port must be between 1 and 65535", port);
                 }
@@ -40,7 +44,7 @@ public class Server {
             port = DEFAULTPORT;
         }
     }
-
+    
     private static void checkArgsStructure(String[] args)throws GeminiProtocolException {
         if (args.length == 0 || args.length > 2) {
             throw  new GeminiProtocolException("Use: java -cp target/bcs2110-2025.jar gemini_lite.Server <directory> [<port>]", 1);

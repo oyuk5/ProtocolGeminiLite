@@ -20,6 +20,7 @@ public class Client {
             GeminiClientEngine engine = new GeminiClientEngine();
             GeminiReply reply = engine.getResource(initialUrl, optionalInput, false);
             int status = reply.getStatusCode();
+            // pass status code 4x and 5x to client and handle it here 
             if (status >= 40 && status <= 59) {
                 System.exit(status);
             }
@@ -34,7 +35,7 @@ public class Client {
             System.exit(1);
         }
     }
-
+    // validate args structure 
     private static void checkArgsStructure(String[] args) throws GeminiProtocolException {
         if (args.length == 0 || args.length > 2) {
             throw new GeminiProtocolException(
@@ -42,7 +43,7 @@ public class Client {
                     1);
         }
     }
-
+    // transfer character data from the reply to the console
     private static void handleSuccess(GeminiReply reply) throws IOException {
         Reader bodyReader = reply.getBody();
         if (bodyReader != null) {

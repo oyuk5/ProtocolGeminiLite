@@ -11,7 +11,9 @@ public class Proxy {
         }
         try {
             int port = Integer.parseInt(args[0]);
+            //initialize the engine with the proxy request handler
             GeminiServerEngine engine = new GeminiServerEngine(port, new ProxyRequestHandler());
+            // start the listener loop
             engine.start();
         } catch (NumberFormatException e) {
             System.err.println("Invalid port number or format: " + args[0]);
