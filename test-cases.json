@@ -91,6 +91,16 @@
     "justification": "In RFC 3986 Section 2 states that URIs MUST consist of a limited set of characters and control characters are NOT in this set. Therefore, a request containing a control character must be rejected with status 59."
   },
   {
+    "type": "server",
+    "name": "Server handles empty path",
+    "documents": {
+      "index.gmi": "Content"
+    },
+    "request": "gemini-lite://localhost\r\n",
+    "reply_regex": "^[0-9][0-9]( .*)?$",
+    "justification": "Requirement 3 is flexible on directory handling. So, this test case checks that the server provides valid two-digit status code and doesn't crash."
+  },
+  {
     "type": "proxy",
     "name": "Proxy relays Status 50 (Permanent failure)",
     "request": "gemini-lite://localhost/permanentfail\r\n",
